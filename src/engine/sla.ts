@@ -59,7 +59,11 @@ export function evaluateSla(
     throw new Error(`Invalid timestamp provided to evaluateSla: createdAt=${createdAtIso}, now=${nowIso}`);
   }
 
-  const elapsedMinutes = Math.max(0, Math.round((nowMs - createdMs) / 60000));
+  // Status thresholds compare raw milliseconds; minute values are floored for display only,
+  // so a ticket never flips to AT_RISK / BREACHED up to 30 seconds early.
+  const elapsedMs = Math.max(0, nowMs - createdMs);
+  const targetMs = policy.resolutionMinutes * 60000;
+  const elapsedMinutes = Math.floor(elapsedMs / 60000);
   const resolutionTargetMinutes = policy.resolutionMinutes;
   const remainingMinutes = resolutionTargetMinutes - elapsedMinutes;
   const percentUsed = Math.min(200, Math.round((elapsedMinutes / resolutionTargetMinutes) * 100));
@@ -69,12 +73,15 @@ export function evaluateSla(
   // for third-party waits; L2 must maintain active escalation until mitigated.
   const canPause = Boolean(externalWaitReason) && priority !== 'P1';
 
+  // A breach always wins over an external pause. The model has no pause-start time, so a
+  // wait reason cannot prove the clock stopped before the deadline; hiding the breach would
+  // drop it from the BREACHED KPI. The wait reason is still returned for display.
   let status: SlaStatus;
-  if (canPause) {
-    status = 'PAUSED_EXTERNAL';
-  } else if (remainingMinutes <= 0) {
+  if (elapsedMs >= targetMs) {
     status = 'BREACHED';
-  } else if (elapsedMinutes / resolutionTargetMinutes >= policy.atRiskThresholdRatio) {
+  } else if (canPause) {
+    status = 'PAUSED_EXTERNAL';
+  } else if (elapsedMs >= targetMs * policy.atRiskThresholdRatio) {
     status = 'AT_RISK';
   } else {
     status = 'ON_TRACK';

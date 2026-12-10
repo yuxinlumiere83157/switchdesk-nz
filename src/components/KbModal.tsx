@@ -136,13 +136,19 @@ export const KbModal: React.FC<KbModalProps> = ({ article, onClose }) => {
   if (!article) return null;
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="kb-modal-title"
+    >
       <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <BookOpen size={18} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
+              <div id="kb-modal-title" style={{ fontWeight: 700, fontSize: 14 }}>
                 {article.id} — {article.category}
               </div>
               <div className="mono" style={{ fontSize: 11, color: '#94a3b8' }}>

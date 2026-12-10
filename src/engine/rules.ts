@@ -70,21 +70,24 @@ export const TRIAGE_RULES: RuleDefinition[] = [
           ev(
             'signals.affectedIcpCount',
             affectedCount,
-            '>= 5 triggers P1 systemic impact',
+            affectedCount >= 5 ? '>= 5 (P1 systemic threshold met)' : '< 5 (below P1 systemic threshold)',
             `Batch fault affects ${affectedCount} synthetic ICPs in the same queue.`
           )
         );
       }
 
+      const faultLabel = s.registryAckCode ?? s.sftpBatchStatus;
       const basePriority: Priority = isSystemic ? 'P1' : 'P2';
       return {
         rootCauseSummary: isSystemic
-          ? `Systemic Registry SFTP gateway fault (${s.registryAckCode ?? s.sftpBatchStatus}) blocking ${affectedCount} ICP switch files.`
-          : `Single-ICP Registry file rejection (${s.registryAckCode ?? s.sftpBatchStatus}) halting automated switch progression.`,
+          ? `Systemic Registry SFTP gateway fault (${faultLabel}) blocking ${affectedCount} ICP switch files.`
+          : affectedCount > 1
+            ? `Registry file rejection (${faultLabel}) halting automated switch progression for ${affectedCount} ICPs.`
+            : `Single-ICP Registry file rejection (${faultLabel}) halting automated switch progression.`,
         basePriority,
         priorityRationale: isSystemic
-          ? 'Multiple ICPs or shared SFTP auth credentials blocked; triggers P1 systemic incident SLA.'
-          : 'Switch file rejected at simulated Registry interface; requires P2 intervention to investigate before Schedule 11.3 timeframes elapse.',
+          ? 'Five or more ICPs or shared SFTP auth credentials blocked; triggers P1 systemic incident SLA.'
+          : 'Switch file rejected at simulated Registry interface (fewer than 5 ICPs); requires P2 intervention to investigate before Schedule 11.3 timeframes elapse.',
         matchedEvidence: evidence,
         escalation: {
           tier: 'L3',
@@ -111,7 +114,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       'Identifies customer switches stalled at NT_SENT (>= 3 business days without AN) or AN_RECEIVED (>= 10 business days without CS, or blocked by losing trader advisory code).',
     conditionSummary:
       '(switchStage == NT_SENT && age >= 3 BD) OR (switchStage == AN_RECEIVED && (age >= 10 BD || anResponseCode in [PD, OC, MU]))',
-    defaultPriority: 'P2',
+    defaultPriority: 'P3',
     defaultEscalationTier: 'L2',
     recommendedKbIds: ['KB-101'],
     evaluate: (ticket: SupportTicket) => {
@@ -133,37 +136,54 @@ export const TRIAGE_RULES: RuleDefinition[] = [
           s.switchStage,
           'in ["NT_SENT", "AN_RECEIVED"]',
           'Switch has not reached CS_COMPLETED status in the Registry.'
-        ),
-        ev(
-          'signals.switchAgeBusinessDays',
-          age,
-          s.switchStage === 'NT_SENT' ? '>= 3 business days' : '>= 10 business days or blocked AN',
-          `Switch has remained open for ${age} business days against Schedule 11.3 turnaround windows.`
         )
       ];
+
+      // Only claim an age threshold when it was actually crossed; a blocking AN code
+      // can trigger this rule on its own for a young switch.
+      if (ntOverdue || anOverdue) {
+        evidence.push(
+          ev(
+            'signals.switchAgeBusinessDays',
+            age,
+            ntOverdue ? '>= 3 business days' : '>= 10 business days',
+            `Switch has remained open for ${age} business days against Schedule 11.3 turnaround windows.`
+          )
+        );
+      }
 
       if (s.anResponseCode) {
         evidence.push(
           ev(
             'signals.anResponseCode',
             s.anResponseCode,
-            'advisory code recorded',
-            `Losing trader (${ticket.losingTraderCode ?? 'UNKNOWN'}) returned AN response code ${s.anResponseCode}.`
+            anBlockedCode ? 'in ["PD", "OC", "MU"] (blocking advisory code)' : 'advisory code recorded',
+            `Losing trader (${ticket.losingTraderCode ?? 'UNKNOWN'}) returned AN response code ${s.anResponseCode} after ${age} business days.`
           )
         );
       }
 
-      const highUrgency = age >= 12 || ticket.disconnectionRisk;
-      const basePriority: Priority = highUrgency ? 'P2' : 'P3';
+      const ageEscalation = age >= 12;
+      const basePriority: Priority = ageEscalation || ticket.disconnectionRisk ? 'P2' : 'P3';
+
+      const rootCauseSummary = ntOverdue
+        ? `Losing trader (${ticket.losingTraderCode ?? 'N/A'}) has not returned AN advice notice after ${age} business days.`
+        : anOverdue
+          ? `Switch stalled post-AN (${s.anResponseCode ?? 'no CS'}) for ${age} business days; completion file (CS) overdue.`
+          : `Switch blocked by losing trader AN advisory code ${s.anResponseCode} after ${age} business days; CS cannot proceed until the code is resolved.`;
+
+      const priorityRationale = ageEscalation
+        ? 'Switch exceeds this workbench’s 12-business-day L2 escalation threshold; elevated to P2.'
+        : ticket.disconnectionRisk
+          ? 'Open switch on an account with disconnection risk; elevated to P2.'
+          : anBlockedCode && !ntOverdue && !anOverdue
+            ? 'Blocking AN advisory code requires L2 follow-up with the losing trader (P3).'
+            : 'Switch exceeds this workbench’s simplified Schedule 11.3 follow-up threshold and requires L2 chase.';
 
       return {
-        rootCauseSummary: ntOverdue
-          ? `Losing trader (${ticket.losingTraderCode ?? 'N/A'}) has not returned AN advice notice after ${age} business days.`
-          : `Switch stalled post-AN (${s.anResponseCode ?? 'no CS'}) for ${age} business days; completion file (CS) overdue.`,
+        rootCauseSummary,
         basePriority,
-        priorityRationale: highUrgency
-          ? 'Switch exceeds this workbench’s 12-business-day L2 escalation threshold or carries disconnection risk.'
-          : 'Switch exceeds this workbench’s simplified Schedule 11.3 follow-up threshold and requires L2 chase.',
+        priorityRationale,
         matchedEvidence: evidence,
         escalation: {
           tier: 'L2',
@@ -187,7 +207,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
     category: 'ICP_SWITCHING',
     order: 30,
     description:
-      'Flags completed switches where opening/closing meter read variance is >= 200 kWh (inspired by Schedule 11.3 read-dispute threshold) and requires or failed an RR (Replacement Reading) / AC renegotiation.',
+      'Flags completed switches (CS_COMPLETED or RR_SENT) where either the opening/closing meter read variance is >= 200 kWh (inspired by Schedule 11.3 read-dispute threshold) or the losing trader has rejected an RR (Replacement Reading) via AC. Either trigger alone is enough.',
     conditionSummary:
       'switchStage in [CS_COMPLETED, RR_SENT] && (switchReadVarianceKwh >= 200 || rrStatus == REJECTED_AC)',
     defaultPriority: 'P3',
@@ -209,16 +229,36 @@ export const TRIAGE_RULES: RuleDefinition[] = [
           s.switchStage,
           'in ["CS_COMPLETED", "RR_SENT"]',
           'ICP switch is complete and subject to post-switch read reconciliation.'
-        ),
-        ev(
-          'signals.switchReadVarianceKwh',
-          `${variance} kWh`,
-          '>= 200 kWh threshold',
-          'Material variance between losing trader CS closing read and verified opening read.'
         )
       ];
 
-      if (s.rrStatus && s.rrStatus !== 'NONE') {
+      // Only claim the variance threshold when it was actually met; a rejected AC
+      // can trigger this rule on its own with a sub-threshold variance.
+      if (variance >= 200) {
+        evidence.push(
+          ev(
+            'signals.switchReadVarianceKwh',
+            `${variance} kWh`,
+            '>= 200 kWh threshold',
+            'Material variance between losing trader CS closing read and verified opening read.'
+          )
+        );
+      }
+
+      // Never fabricate a 0 kWh figure when the variance was not supplied.
+      const varianceText =
+        typeof s.switchReadVarianceKwh === 'number' ? `${s.switchReadVarianceKwh} kWh` : 'unquantified';
+
+      if (rrRejected) {
+        evidence.push(
+          ev(
+            'signals.rrStatus',
+            s.rrStatus,
+            '== "REJECTED_AC"',
+            `Losing trader rejected the Replacement Reading (RR) via AC; read variance (${varianceText}) remains disputed.`
+          )
+        );
+      } else if (s.rrStatus && s.rrStatus !== 'NONE') {
         evidence.push(
           ev(
             'signals.rrStatus',
@@ -232,10 +272,19 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       const highValue = (s.invoiceAmountNzd ?? 0) >= 500 || variance >= 1000;
       const basePriority: Priority = highValue ? 'P2' : 'P3';
 
+      // Summary follows the RR workflow state (KB-103) so the analyst gets the right next step.
+      const trader = ticket.losingTraderCode ?? 'N/A';
+      const rootCauseSummary =
+        s.rrStatus === 'REJECTED_AC'
+          ? `Losing trader (${trader}) rejected RR read change via AC; read variance (${varianceText}) unresolved — escalate to the losing trader dispute contact.`
+          : s.rrStatus === 'PENDING_AC'
+            ? `RR for ${varianceText} opening/closing read variance submitted; awaiting losing trader (${trader}) AC response within 5 business days.`
+            : s.rrStatus === 'ACCEPTED_AC'
+              ? `Losing trader (${trader}) accepted the RR via AC; update the opening read and rebill the ${varianceText} variance.`
+              : `Completed switch exhibits ${varianceText} opening/closing read variance requiring RR file submission.`;
+
       return {
-        rootCauseSummary: rrRejected
-          ? `Losing trader (${ticket.losingTraderCode ?? 'N/A'}) rejected RR read change via AC; ${variance} kWh variance unresolved.`
-          : `Completed switch exhibits ${variance} kWh opening/closing read variance requiring RR file submission.`,
+        rootCauseSummary,
         basePriority,
         priorityRationale: highValue
           ? 'High-value billing impact (>= $500 NZD or >= 1,000 kWh variance); elevated to P2.'
@@ -263,7 +312,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
     category: 'BILLING_RATING',
     order: 40,
     description:
-      'Catches extreme invoice spikes (>200% variance) caused by meter register rollover wrap-around or CT/register multiplier misconfiguration.',
+      'Catches billing anomalies from any one of three independent triggers: a meter register rollover flag, a CT/register multiplier mismatch flag, or an invoice spike of >= 200% above baseline.',
     conditionSummary:
       '(registerRolloverDetected == true || multiplierMismatch == true) || invoiceVariancePct >= 200',
     defaultPriority: 'P2',
@@ -306,7 +355,9 @@ export const TRIAGE_RULES: RuleDefinition[] = [
             'signals.invoiceVariancePct',
             `${variancePct}%`,
             '>= 200% above 3-month baseline',
-            `Invoice amount ($${s.invoiceAmountNzd ?? 0} NZD) exceeds normal consumption envelope.`
+            typeof s.invoiceAmountNzd === 'number'
+              ? `Invoice amount ($${s.invoiceAmountNzd} NZD) exceeds normal consumption envelope.`
+              : 'Invoice exceeds normal consumption envelope (invoice amount not supplied).'
           )
         );
       }
@@ -330,9 +381,9 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       return {
         rootCauseSummary: hasMultiplier
           ? 'Billing register multiplier mismatch against Registry MEP metadata produced inflated invoice.'
-          : 'Meter register rollover / abnormal consumption spike (+' +
-            variancePct +
-            '%) detected on customer bill.',
+          : variancePct > 0
+            ? `Meter register rollover / abnormal consumption spike (+${variancePct}%) detected on customer bill.`
+            : 'Meter register rollover detected on customer bill.',
         basePriority,
         priorityRationale: imminentHighDebit
           ? 'Imminent direct debit >= $1,000 NZD within 24h requires P1 urgent payment suppression.'
@@ -377,7 +428,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
     description:
       'Detects overlapping billing start/end dates or duplicate daily fixed charges following a tariff change, meter swap, or switch withdrawal reversal.',
     conditionSummary: 'duplicateBillingPeriod == true',
-    defaultPriority: 'P2',
+    defaultPriority: 'P3',
     defaultEscalationTier: 'L2',
     recommendedKbIds: ['KB-105'],
     evaluate: (ticket: SupportTicket) => {
@@ -440,7 +491,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
     description:
       'Identifies smart meters (AMI/HHR) with missing interval reads (>= 5 days) linked to MEP communications loss, cellular blackspot, or modem fault.',
     conditionSummary:
-      'meterType in [AMI_HHR, AMI_NHH] && missingReadDays >= 5 && mepCommsStatus != HEALTHY',
+      'meterType in [AMI_HHR, AMI_NHH] && missingReadDays >= 5 && mepCommsStatus in [NO_SIGNAL, INTERMITTENT, MODEM_FAULT]',
     defaultPriority: 'P3',
     defaultEscalationTier: 'L2',
     recommendedKbIds: ['KB-104'],
@@ -470,7 +521,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
         ev(
           'signals.mepCommsStatus',
           s.mepCommsStatus,
-          '!= "HEALTHY"',
+          'in ["NO_SIGNAL", "INTERMITTENT", "MODEM_FAULT"]',
           `MEP (${ticket.mepCode}) telemetry reports comms fault state: ${s.mepCommsStatus}.`
         )
       ];
@@ -482,7 +533,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
         rootCauseSummary: `Smart meter comms outage (${s.mepCommsStatus}) with MEP ${ticket.mepCode}; ${missingDays} days of missing interval reads.`,
         basePriority,
         priorityRationale: severeGap
-          ? 'Missing read window >= 14 days or Commercial HHR ICP jeopardises monthly billing and reconciliation.'
+          ? 'Missing read window >= 14 days or Commercial ICP jeopardises monthly billing and reconciliation.'
           : 'AMI comms dropout requires MEP service request before next billing cycle.',
         matchedEvidence: evidence,
         escalation: {
@@ -700,10 +751,12 @@ export const TRIAGE_RULES: RuleDefinition[] = [
           : `Payment ledger status ${s.paymentStatus} with${s.dunningNoticeActive ? ' active dunning notice' : 'out active dunning'}.`,
         basePriority,
         priorityRationale: isParserOutage
-          ? 'Bank file parser outage impacting multiple accounts; escalated as P1.'
-          : s.dunningNoticeActive
-            ? 'Active dunning/disconnection warning requires P2 suppression and manual ledger reconciliation.'
-            : 'Single-account payment allocation exception handled under P3 SLA.',
+          ? 'Bank file parser outage impacting 5 or more accounts; escalated as P1.'
+          : parserError
+            ? 'Bank file parser fault affecting fewer than 5 accounts; P2 with L3 Payments engineering fix.'
+            : s.dunningNoticeActive
+              ? 'Active dunning/disconnection warning requires P2 suppression and manual ledger reconciliation.'
+              : 'Single-account payment allocation exception handled under P3 SLA.',
         matchedEvidence: evidence,
         escalation: parserError
           ? {

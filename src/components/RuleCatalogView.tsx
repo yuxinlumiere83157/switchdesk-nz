@@ -35,7 +35,7 @@ export const RuleCatalogView: React.FC<RuleCatalogViewProps> = ({
               MOD-MDC-01 · Medically Dependent Customer (MDC) Override
             </div>
             <div style={{ fontSize: 12.5, color: '#334155', marginTop: 4 }}>
-              Any MDC account facing active switching, SFTP failure, dunning, or disconnection risk is automatically
+              Any MDC account facing active switching, a failed or stalled SFTP batch, dunning, or disconnection risk is automatically
               upgraded to <strong>P1 Critical</strong>, blocks SLA external pause, and routes at least to <strong>L2</strong>.
             </div>
           </div>

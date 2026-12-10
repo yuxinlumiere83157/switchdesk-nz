@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -26,6 +26,7 @@ import { KbModal } from './components/KbModal';
 import { RuleCatalogView } from './components/RuleCatalogView';
 import { RuleSimulatorModal } from './components/RuleSimulatorModal';
 import { TicketInspector } from './components/TicketInspector';
+import { useEscapeKey } from './components/useEscapeKey';
 
 const SYNTHETIC_TICKETS = ticketsRaw as SupportTicket[];
 
@@ -45,7 +46,7 @@ const DEMO_STEPS: DemoStep[] = [
   {
     title: 'Step 2/4: Medically Dependent Customer (MDC) Safety Override',
     description:
-      'SD-1011 is a stuck NT switch (base P3), elevated to P1 by workbench policy MOD-MDC-01 (inspired by Part 11A Consumer Care Obligations) with external SLA pause disabled.',
+      'SD-1011 is a stuck NT switch with disconnection risk (base P2), elevated to P1 by workbench policy MOD-MDC-01 (inspired by Part 11A Consumer Care Obligations) with external SLA pause disabled.',
     ticketId: 'SD-1011'
   },
   {
@@ -82,11 +83,11 @@ export const App: React.FC = () => {
   const params =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const initialTab = params?.get('tab') === 'rules' ? 'rules' : 'queue';
-  const initialDemoParam = params?.get('demo');
+  // Deep-link params are untrusted input: accept only whole-number demo steps in range
+  // and KB IDs that are the catalog's own keys (not inherited props like "constructor").
+  const initialDemoParam = params?.get('demo') ?? null;
   const initialDemoIdx =
-    initialDemoParam !== null &&
-    !Number.isNaN(Number(initialDemoParam)) &&
-    Number(initialDemoParam) >= 0 &&
+    initialDemoParam !== null && /^\d+$/.test(initialDemoParam) &&
     Number(initialDemoParam) < DEMO_STEPS.length
       ? Number(initialDemoParam)
       : null;
@@ -94,7 +95,8 @@ export const App: React.FC = () => {
     params?.get('ticket') ||
     (initialDemoIdx !== null ? DEMO_STEPS[initialDemoIdx].ticketId : 'SD-1001');
   const initialKbParam = params?.get('kb');
-  const initialKb = initialKbParam ? KB_CATALOG[initialKbParam] ?? null : null;
+  const initialKb =
+    initialKbParam && Object.hasOwn(KB_CATALOG, initialKbParam) ? KB_CATALOG[initialKbParam] : null;
   const initialSim = params?.get('sim') === 'open' || params?.get('sim') === 'mdc';
   const initialSimPreset = params?.get('sim') === 'mdc' ? 'mdc-switch' : undefined;
 
@@ -189,8 +191,28 @@ export const App: React.FC = () => {
   const selectedItem = useMemo(() => {
     const inFiltered = filtered.find((item) => item.ticket.id === selectedId);
     if (inFiltered) return inFiltered;
-    return filtered[0] ?? triagedAll[0] ?? null;
-  }, [filtered, selectedId, triagedAll]);
+    // Never show an unrelated ticket's evidence when the filters match nothing.
+    return filtered[0] ?? null;
+  }, [filtered, selectedId]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    priorityFilter !== 'ALL' ||
+    slaFilter !== 'ALL' ||
+    tierFilter !== 'ALL' ||
+    ruleFilter !== 'ALL' ||
+    mdcOnly;
+
+  // One Escape handler for the dialog stack: the Rule Simulator renders after the KB reader
+  // (same z-index), so it is the top layer and must close first.
+  const closeTopDialog = useCallback(() => {
+    if (simOpen) {
+      setSimOpen(false);
+    } else {
+      setActiveKb(null);
+    }
+  }, [simOpen]);
+  useEscapeKey(simOpen || activeKb !== null, closeTopDialog);
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -348,11 +370,7 @@ export const App: React.FC = () => {
         <section className="kpi-grid" aria-label="Queue KPI Summary">
           <button
             type="button"
-            className={`kpi-card ${
-              priorityFilter === 'ALL' && slaFilter === 'ALL' && tierFilter === 'ALL' && !mdcOnly
-                ? 'active'
-                : ''
-            }`}
+            className={`kpi-card ${!hasActiveFilters ? 'active' : ''}`}
             onClick={() => {
               resetFilters();
               setActiveTab('queue');

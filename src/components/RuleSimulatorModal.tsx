@@ -135,13 +135,19 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="modal-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sim-modal-title"
+    >
       <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <FlaskConical size={18} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
+              <div id="sim-modal-title" style={{ fontWeight: 700, fontSize: 14 }}>
                 Live Deterministic Rule Simulator (Zero LLM)
               </div>
               <div style={{ fontSize: 11.5, color: '#94a3b8' }}>
