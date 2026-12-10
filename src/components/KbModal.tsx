@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, X } from 'lucide-react';
 import type { KbArticle } from '../data/kbCatalog';
+import { Modal } from './Modal';
 
 interface KbModalProps {
   article: KbArticle | null;
@@ -136,14 +137,8 @@ export const KbModal: React.FC<KbModalProps> = ({ article, onClose }) => {
   if (!article) return null;
 
   return (
-    <div
-      className="modal-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="kb-modal-title"
-    >
-      <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
+    <Modal titleId="kb-modal-title" onClose={onClose}>
+      <div className="modal-sheet">
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <BookOpen size={18} />
@@ -156,12 +151,14 @@ export const KbModal: React.FC<KbModalProps> = ({ article, onClose }) => {
               </div>
             </div>
           </div>
-          <button type="button" className="btn btn-ghost-dark" onClick={onClose}>
-            <X size={15} /> Close
-          </button>
+          <form method="dialog">
+            <button type="submit" className="btn btn-ghost-dark">
+              <X size={15} /> Close
+            </button>
+          </form>
         </div>
         <div className="modal-body kb-markdown">{renderSimpleMarkdown(article.content)}</div>
       </div>
-    </div>
+    </Modal>
   );
 };

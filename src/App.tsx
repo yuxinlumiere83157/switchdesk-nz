@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -26,7 +26,6 @@ import { KbModal } from './components/KbModal';
 import { RuleCatalogView } from './components/RuleCatalogView';
 import { RuleSimulatorModal } from './components/RuleSimulatorModal';
 import { TicketInspector } from './components/TicketInspector';
-import { useEscapeKey } from './components/useEscapeKey';
 
 const SYNTHETIC_TICKETS = ticketsRaw as SupportTicket[];
 
@@ -202,17 +201,6 @@ export const App: React.FC = () => {
     tierFilter !== 'ALL' ||
     ruleFilter !== 'ALL' ||
     mdcOnly;
-
-  // One Escape handler for the dialog stack: the Rule Simulator renders after the KB reader
-  // (same z-index), so it is the top layer and must close first.
-  const closeTopDialog = useCallback(() => {
-    if (simOpen) {
-      setSimOpen(false);
-    } else {
-      setActiveKb(null);
-    }
-  }, [simOpen]);
-  useEscapeKey(simOpen || activeKb !== null, closeTopDialog);
 
   const resetFilters = () => {
     setSearchQuery('');

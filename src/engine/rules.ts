@@ -272,19 +272,25 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       const highValue = (s.invoiceAmountNzd ?? 0) >= 500 || variance >= 1000;
       const basePriority: Priority = highValue ? 'P2' : 'P3';
 
-      // Summary follows the RR workflow state (KB-103) so the analyst gets the right next step.
-      const trader = ticket.losingTraderCode ?? 'N/A';
-      const rootCauseSummary =
-        s.rrStatus === 'REJECTED_AC'
-          ? `Losing trader (${trader}) rejected RR read change via AC; read variance (${varianceText}) unresolved — escalate to the losing trader dispute contact.`
-          : s.rrStatus === 'PENDING_AC'
-            ? `RR for ${varianceText} opening/closing read variance submitted; awaiting losing trader (${trader}) AC response within 5 business days.`
-            : s.rrStatus === 'ACCEPTED_AC'
-              ? `Losing trader (${trader}) accepted the RR via AC; update the opening read and rebill the ${varianceText} variance.`
-              : `Completed switch exhibits ${varianceText} opening/closing read variance requiring RR file submission.`;
+      let nextStep: string;
+      switch (s.rrStatus) {
+        case 'ACCEPTED_AC':
+          nextStep = 'Use the accepted RR to update the opening read and rebill the account.';
+          break;
+        case 'REJECTED_AC':
+          nextStep = 'Escalate the rejected RR to the losing trader dispute contact with supporting reads.';
+          break;
+        case 'PENDING_AC':
+          nextStep = 'Await the losing trader AC and track the five-business-day response window.';
+          break;
+        default:
+          nextStep = s.switchStage === 'RR_SENT'
+            ? 'Check the Registry for the AC response to the RR already sent.'
+            : 'Submit an RR with the validated opening read.';
+      }
 
       return {
-        rootCauseSummary,
+        rootCauseSummary: `Post-switch read variance (${varianceText}). ${nextStep}`,
         basePriority,
         priorityRationale: highValue
           ? 'High-value billing impact (>= $500 NZD or >= 1,000 kWh variance); elevated to P2.'
@@ -294,12 +300,12 @@ export const TRIAGE_RULES: RuleDefinition[] = [
           tier: 'L2',
           targetTeam: 'L2 Switching & Billing Reconciliation',
           reason:
-            'L2 must validate actual MEP/photo read evidence and transmit or escalate an RR file to the losing trader.',
+            'L2 reconciles the switch reads and coordinates any billing adjustment with the losing trader.',
           handoffChecklist: [
             'Compare CS closing read against first actual MEP or customer photo read',
             'Calculate daily average kWh burn to validate proposed RR figure',
-            'Place disputed invoice portion on temporary collection hold',
-            'Transmit RR file or escalate rejected AC to losing trader dispute contact'
+            'Review collection holds on the disputed amount before adjusting the account',
+            nextStep
           ]
         },
         recommendedKbIds: ['KB-103', 'KB-101']
@@ -378,18 +384,23 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       const isRatingEngineDefect = hasMultiplier && (s.affectedIcpCount ?? 1) >= 3;
       const basePriority: Priority = imminentHighDebit || isRatingEngineDefect ? 'P1' : 'P2';
 
+      const confirmedMeterFault = hasRollover || hasMultiplier;
+      const varianceDetail = variancePct > 0 ? ` (+${variancePct}%)` : '';
+      let summary = `Invoice variance${varianceDetail} against baseline; billing cause requires investigation.`;
+      if (hasMultiplier) {
+        summary = `Billing register multiplier differs from Registry MEP metadata${varianceDetail}.`;
+      } else if (hasRollover) {
+        summary = `Meter register rollover detected on customer bill${varianceDetail}.`;
+      }
+
       return {
-        rootCauseSummary: hasMultiplier
-          ? 'Billing register multiplier mismatch against Registry MEP metadata produced inflated invoice.'
-          : variancePct > 0
-            ? `Meter register rollover / abnormal consumption spike (+${variancePct}%) detected on customer bill.`
-            : 'Meter register rollover detected on customer bill.',
+        rootCauseSummary: summary,
         basePriority,
         priorityRationale: imminentHighDebit
           ? 'Imminent direct debit >= $1,000 NZD within 24h requires P1 urgent payment suppression.'
           : isRatingEngineDefect
             ? 'Multi-ICP rating multiplier defect requires P1 L3 billing engineering intervention.'
-            : 'Material billing error requires P2 credit/rebill before due date.',
+            : 'Billing anomaly requires P2 review before the invoice due date.',
         matchedEvidence: evidence,
         escalation: isRatingEngineDefect
           ? {
@@ -408,12 +419,14 @@ export const TRIAGE_RULES: RuleDefinition[] = [
               tier: 'L2',
               targetTeam: 'L2 Billing Exceptions & Revenue Assurance',
               reason:
-                'Single-ICP register rollover or multiplier correction can be resolved via L2 billing adjustment and rebill.',
+                'L2 Billing reviews meter evidence and verifies whether the invoice needs adjustment.',
               handoffChecklist: [
                 'Suppress pending Direct Debit / dunning workflow immediately',
                 'Verify physical register dials & multiplier against Registry MEP record',
-                'Cancel erroneous invoice, correct read/multiplier, and issue clean rebill',
-                'Notify L1/Customer with clear corrected balance summary'
+                confirmedMeterFault
+                  ? 'Confirm the billing impact, correct any erroneous invoice, and verify the rebill'
+                  : 'Compare billed usage with validated reads and confirm a billing error before any rebill',
+                'Notify L1 and the customer of the verified balance'
               ]
             },
         recommendedKbIds: ['KB-105']

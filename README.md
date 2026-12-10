@@ -31,9 +31,9 @@ Requires **Node.js 20+** and **npm**:
 Other commands:
 
 ```bash
-npm test              # Run 43 unit & dataset-guard tests (Vitest)
+npm test              # Run 48 unit & dataset-guard tests (Vitest)
 npx playwright install chromium   # One-time: install the browser used by E2E tests
-npm run test:e2e      # Run 11 Playwright end-to-end browser tests (run npm run build first)
+npm run test:e2e      # Run 13 Playwright end-to-end browser tests (run npm run build first)
 npm run triage        # Print L2 shift-handover summary table in the terminal
 npm run build         # Strict TypeScript check + static production bundle
 npm run generate:data # Deterministically regenerate src/data/tickets.json

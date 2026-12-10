@@ -452,18 +452,25 @@ describe('Deterministic L2 triage rule engine', () => {
     expect(text).toContain('unquantified');
   });
 
-  it('RULE-003: summary follows the RR workflow state instead of always asking for RR submission', () => {
-    const summaryFor = (rrStatus: 'NONE' | 'PENDING_AC' | 'ACCEPTED_AC') =>
-      classifyTicket(
-        makeTicket({ signals: { switchStage: 'RR_SENT', switchReadVarianceKwh: 250, rrStatus } }),
-        DEFAULT_SNAPSHOT_CLOCK_ISO
-      ).rootCauseSummary;
+  it.each([
+    ['CS_COMPLETED', 'NONE', /submit/i],
+    ['RR_SENT', undefined, /check.*AC/i],
+    ['RR_SENT', 'NONE', /check.*AC/i],
+    ['RR_SENT', 'PENDING_AC', /await/i],
+    ['RR_SENT', 'REJECTED_AC', /dispute contact/i],
+    ['RR_SENT', 'ACCEPTED_AC', /rebill/i]
+  ] as const)('RULE-003: %s with RR status %s gives consistent handoff advice', (switchStage, rrStatus, action) => {
+    const result = classifyTicket(makeTicket({
+      signals: { switchStage, rrStatus, switchReadVarianceKwh: 250 }
+    }));
 
-    expect(summaryFor('NONE')).toContain('requiring RR file submission');
-    expect(summaryFor('PENDING_AC')).toContain('awaiting');
-    expect(summaryFor('PENDING_AC')).not.toContain('requiring RR file submission');
-    expect(summaryFor('ACCEPTED_AC')).toContain('accepted');
-    expect(summaryFor('ACCEPTED_AC')).not.toContain('requiring RR file submission');
+    expect(result.ruleId).toBe('RULE-003');
+    expect(result.rootCauseSummary).toMatch(action);
+    expect(result.escalation.handoffChecklist.at(-1)).toMatch(action);
+    if (switchStage === 'RR_SENT') {
+      expect([result.rootCauseSummary, result.escalation.reason, ...result.escalation.handoffChecklist].join(' '))
+        .not.toMatch(/transmit|requiring RR file submission|submit an RR/i);
+    }
   });
 
   it('RULE-004: never reports a $0 invoice when the amount is missing', () => {
@@ -474,6 +481,10 @@ describe('Deterministic L2 triage rule engine', () => {
 
     expect(result.ruleId).toBe('RULE-004');
     expect(JSON.stringify(result.matchedEvidence)).not.toContain('$0');
+    expect(result.rootCauseSummary).toContain('200%');
+    expect(result.rootCauseSummary).not.toMatch(/rollover|multiplier/i);
+    expect(result.escalation.reason).not.toContain('Single-ICP');
+    expect(result.escalation.handoffChecklist.join(' ')).not.toContain('Cancel erroneous invoice');
   });
 
   it('RULE-009: a parser fault on fewer than 5 ICPs is explained as P2 / L3, not a P3 single account', () => {

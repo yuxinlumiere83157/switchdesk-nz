@@ -73,12 +73,12 @@ test.describe('SwitchDesk NZ L2 Workbench E2E', () => {
 
     const kbDialog = page.getByRole('dialog', { name: /KB-102/ });
     const simDialog = page.getByRole('dialog', { name: /Rule Simulator/ });
-    await expect(kbDialog).toBeVisible();
-    await expect(simDialog).toBeVisible();
+    await expect(page.locator('dialog[aria-labelledby="kb-modal-title"]')).toBeVisible();
+    await expect(simDialog.getByRole('button', { name: 'Close' })).toBeFocused();
 
     await page.keyboard.press('Escape');
     await expect(simDialog).toBeHidden();
-    await expect(kbDialog).toBeVisible();
+    await expect(kbDialog.getByRole('button', { name: 'Close' })).toBeFocused();
 
     await page.keyboard.press('Escape');
     await expect(kbDialog).toBeHidden();
@@ -148,5 +148,36 @@ test.describe('SwitchDesk NZ L2 Workbench E2E', () => {
     await expect(dialog).toContainText('RULE-001');
     await expect(dialog).toContainText('Escalate L3');
     await expect(dialog).toContainText('signals.sftpBatchStatus');
+  });
+
+  test('shows only the observed billing spike when editing the simulator by label', async ({ page }) => {
+    await page.goto('/?sim=open');
+    const dialog = page.getByRole('dialog', { name: /Rule Simulator/ });
+    await dialog.getByLabel('Switch Stage').selectOption('NONE');
+    await dialog.getByLabel('Invoice Variance (%)').fill('200');
+    await expect(dialog).toContainText('RULE-004');
+    await expect(dialog).toContainText('Invoice variance (+200%) against baseline; billing cause requires investigation.');
+  });
+  test('keeps keyboard focus inside the simulator and restores it on close', async ({ page }) => {
+    await page.goto('/');
+    const trigger = page.getByRole('button', { name: /Test Rule Engine/ });
+    await trigger.click();
+
+    const dialog = page.getByRole('dialog', { name: /Rule Simulator/ });
+    const close = dialog.getByRole('button', { name: 'Close' });
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.getByLabel('Portal Error Code')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+
+    await dialog.getByLabel('Invoice Variance (%)').focus();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    await trigger.press('Enter');
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(trigger).toBeFocused();
   });
 });
