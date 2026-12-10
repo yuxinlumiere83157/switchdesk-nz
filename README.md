@@ -2,12 +2,15 @@
 
 [![CI](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-pages.yml)
-[![Deploy Azure SWA](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-azure-swa.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-azure-swa.yml)
 ![Engine](https://img.shields.io/badge/classification-deterministic%20rules%20(no%20LLM)-0f766e)
 ![Dataset](https://img.shields.io/badge/data-100%25%20synthetic%20(120%20tickets)-1d4ed8)
 ![License](https://img.shields.io/badge/license-MIT-slate)
 
-**Live Interactive Demo (GitHub Pages):** [https://yuxinlumiere83157.github.io/switchdesk-nz/](https://yuxinlumiere83157.github.io/switchdesk-nz/) *(static client-side app — no login or backend required; Azure Static Web Apps free-tier workflow also included)*
+**What is this?** SwitchDesk NZ is a working demo of the triage workbench an L2 application-support analyst would use at a New Zealand electricity retailer (the retailer here is fictional). It is built for hiring managers and interviewers: open the [live demo](https://yuxinlumiere83157.github.io/switchdesk-nz/), click ticket **SD-1001** to see how a deterministic rule produces an explainable evidence chain, then try **Test Rule Engine** in the header. Every ticket and metric is synthetic.
+
+**Live Interactive Demo (GitHub Pages):** [https://yuxinlumiere83157.github.io/switchdesk-nz/](https://yuxinlumiere83157.github.io/switchdesk-nz/) *(static client-side app — no login or backend required)*
+
+**Key terms used below:** ICP = Installation Control Point (the Registry's unique identifier for a connection point); NT = Notice of Transfer; AN = Acknowledgement Notice; CS = Completed Switch; RR = Replacement Reading notice; AC = Acknowledge Switch Read Change; NW = Notice of Withdrawal; AW = Withdrawal Acknowledgement; MDC = Medically Dependent Consumer; MEP = Metering Equipment Provider; HHR = Half-Hourly metering; AMI = Advanced Metering Infrastructure; NHH = Non-Half-Hourly; SLA = Service Level Agreement.
 
 A deterministic **L2 Application Support & Implementation triage workbench** built as **a simplified model inspired by** New Zealand electricity retail operations for **Rimu Energy (`ZRMU`, Fictional)**. It classifies **120 synthetic operational tickets** (stuck ICP switches, SFTP gateway rejections, missing AMI/HHR reads, billing anomalies, solar export tariffs, payment allocation exceptions, and portal auth issues) using **explainable, unit-tested TypeScript rules — with zero LLM calls**.
 
@@ -29,7 +32,8 @@ Other commands:
 
 ```bash
 npm test              # Run 29 unit & dataset-guard tests (Vitest)
-npm run test:e2e      # Run 3 Playwright end-to-end browser tests
+npx playwright install chromium   # One-time: install the browser used by E2E tests
+npm run test:e2e      # Run 3 Playwright end-to-end browser tests (run npm run build first)
 npm run triage        # Print L2 shift-handover summary table in the terminal
 npm run build         # Strict TypeScript check + static production bundle
 npm run generate:data # Deterministically regenerate src/data/tickets.json
@@ -57,7 +61,7 @@ This repository is a **public portfolio lab** intended for New Zealand **Applica
 
 - **100% Fictional Entities & Non-Colliding Codes:** Rimu Energy (`ZRMU`), losing traders (`ZTR1`–`ZTR4`), MEPs (`ZMP1`–`ZMP3`), and distributors (`ZDN1`–`ZDN4`) are synthetic `Z`-prefixed identifiers checked against public EA participant lists to avoid overlap. Synthetic ICPs use `999` + `Z1`–`Z4` tags (`9990107919Z1816`), and simulated gateway errors use `SIM_E*` codes (`SIM_E014_SCHEMA`, `SIM_E027_LOCK`, `SIM_E041_AUTH`). An automated guard in `tests/dataset.test.ts` fails CI if real NZ retailer, distributor, MEP names, or colliding Registry codes appear in the dataset.
 - **No Production Claims or Unmeasured Metrics:** Queue counts, SLA breach counts, and the incident postmortem (`INC-2026-014`) are **simulated training fixtures**, not live operational outcomes.
-- **Simplifications vs. Workbench Design Choices:** See [Domain Notes (`docs/domain-notes.md`)](docs/domain-notes.md) for an explicit breakdown of which concepts reference public Electricity Industry Participation Code provisions (*Part 11 Schedule 11.3*, *Part 11A & Schedule 11A.1 Consumer Care Obligations*, *EIEP1/EIEP3*) and which behaviors (such as `MOD-MDC-01` P1 elevation, non-pausable P1 SLAs, and 4h/8h/24h/72h targets) are this workbench's own operational design choices.
+- **Simplifications vs. Workbench Design Choices:** See [Domain Notes (`docs/domain-notes.md`)](docs/domain-notes.md) for an explicit breakdown — with links to the official Electricity Authority source documents — of which concepts reference public Electricity Industry Participation Code provisions ([Part 11 & Schedule 11.3](https://www.ea.govt.nz/code-and-compliance/the-code-electricity-industry-participation-code-2010/part-11-registry-information-management/), [Part 11A & Schedule 11A.1 Consumer Care Obligations](https://www.ea.govt.nz/code-and-compliance/the-code-electricity-industry-participation-code-2010/part-11a-consumer-care-obligations/), [EIEP1/EIEP3](https://www.ea.govt.nz/industry/retail/eieps/)) and which behaviors (such as `MOD-MDC-01` P1 elevation, non-pausable P1 SLAs, and 4h/8h/24h/72h targets) are this workbench's own operational design choices.
 - **Deterministic Snapshot Clock:** SLA timers evaluate against a fixed snapshot clock (`2026-03-18 14:30 NZDT`) so the static demo remains reproducible whenever reviewed. Use `+1h` / `+4h` in the header to observe tickets crossing into `AT_RISK` and `BREACHED`.
 - **Why Deterministic Rules Instead of an LLM:** Triage decisions in this workbench rely on structured telemetry signals so each classification is repeatable, inspectable field-by-field, and covered by automated unit and E2E tests. Tickets below rule thresholds fall back to `RULE-999` (manual L2 investigation) rather than guessing.
 
@@ -122,9 +126,10 @@ All KB articles in `docs/kb/` are imported directly into the React workbench via
 
 ---
 
-## Dual Free-Tier Static Deployment
+## GitHub Pages Deployment
 
-Both workflows coexist in `.github/workflows/`:
+[`deploy-pages.yml`](.github/workflows/deploy-pages.yml) builds with `VITE_BASE_PATH=/switchdesk-nz/` and deploys to GitHub Pages on every push to `main`. [`ci.yml`](.github/workflows/ci.yml) runs the typecheck, unit tests, triage CLI, and Playwright E2E tests on each pull request.
 
-- **GitHub Pages** ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)): builds with `VITE_BASE_PATH=/switchdesk-nz/` and deploys to GitHub Pages on push to `main`.
-- **Azure Static Web Apps (Free Tier)** ([`deploy-azure-swa.yml`](.github/workflows/deploy-azure-swa.yml) + [`public/staticwebapp.config.json`](public/staticwebapp.config.json)): builds with `VITE_BASE_PATH=/` for root-path hosting and deploys automatically once `AZURE_STATIC_WEB_APPS_API_TOKEN` is added to repository secrets (skips deploy gracefully until configured).
+---
+
+*Built with AI-assisted development; I designed the triage rules, support workflow and tests.*

@@ -4,12 +4,12 @@
 - **Category:** ICP Switching (Registry Operations)
 - **Applies To:** `RULE-002`, `RULE-001`, `RULE-003`
 - **Audience:** L2 Registry & Switching Operations — Rimu Energy (`ZRMU`, Fictional)
-- **Context:** A simplified model inspired by Schedule 11.3 of the Electricity Industry Participation Code 2010 and the EA Registry Functional Specification.
+- **Context:** A simplified model inspired by Schedule 11.3 of the Electricity Industry Participation Code 2010 and the EA Registry Functional Specification (primary sources linked in `docs/domain-notes.md`).
 
 ---
 
 ## Symptoms
-- Customer switch remains in `NT_SENT` for **>= 3 business days** with no `AN` (Advice Notice) from the losing trader (`ZTR1`, `ZTR2`, `ZTR3`, `ZTR4`). Under Schedule 11.3, `AN` is due within 3 business days of Registry notice.
+- Customer switch remains in `NT_SENT` for **>= 3 business days** with no `AN` (Acknowledgement Notice) from the losing trader (`ZTR1`, `ZTR2`, `ZTR3`, `ZTR4`). Under Schedule 11.3 clause 3, the losing trader must respond within 3 business days of Registry notice — with an `AN`, a completed switch, or a withdrawal request; an `AN` itself is optional for standard (TR) switches.
 - Switch received `AN` (`AN_RECEIVED`), but no `CS` (Complete Switch) file arrived after **>= 10 business days** (this workbench's L2 escalation heuristic), or `AN` carries an advice code (`PD`, `OC`, `MU`).
 
 ## Diagnostic Checks
