@@ -368,7 +368,7 @@ body {
 
 .search-wrap {
   position: relative;
-  flex: 1 1 240px;
+  flex: 1 1 200px;
 }
 
 .search-icon {
@@ -390,6 +390,10 @@ body {
   background: #ffffff;
   color: var(--text-primary);
   font-family: var(--font-sans);
+}
+
+.filter-select {
+  max-width: 170px;
 }
 
 .search-input {

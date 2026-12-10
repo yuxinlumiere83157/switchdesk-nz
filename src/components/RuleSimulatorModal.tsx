@@ -6,6 +6,7 @@ import type { MeterType, SupportTicket, SwitchStage } from '../engine';
 interface RuleSimulatorModalProps {
   open: boolean;
   clockIso: string;
+  initialPreset?: 'mdc-switch' | 'sftp-outage' | 'rollover' | 'fallback';
   onClose: () => void;
 }
 
@@ -46,9 +47,20 @@ const DEFAULT_SIM: SimState = {
 export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
   open,
   clockIso,
+  initialPreset,
   onClose
 }) => {
-  const [state, setState] = useState<SimState>(DEFAULT_SIM);
+  const [state, setState] = useState<SimState>(() => {
+    if (initialPreset === 'mdc-switch') {
+      return {
+        ...DEFAULT_SIM,
+        medicallyDependentCustomer: true,
+        switchStage: 'NT_SENT',
+        switchAgeBusinessDays: 4
+      };
+    }
+    return DEFAULT_SIM;
+  });
 
   const syntheticTicket: SupportTicket = useMemo(
     () => ({

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Zap
 } from 'lucide-react';
+import { KB_CATALOG } from './data/kbCatalog';
 import type { KbArticle } from './data/kbCatalog';
 import ticketsRaw from './data/tickets.json';
 import {
@@ -78,7 +79,26 @@ function formatClockDisplay(iso: string): string {
 }
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'queue' | 'rules'>('queue');
+  const params =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const initialTab = params?.get('tab') === 'rules' ? 'rules' : 'queue';
+  const initialDemoParam = params?.get('demo');
+  const initialDemoIdx =
+    initialDemoParam !== null &&
+    !Number.isNaN(Number(initialDemoParam)) &&
+    Number(initialDemoParam) >= 0 &&
+    Number(initialDemoParam) < DEMO_STEPS.length
+      ? Number(initialDemoParam)
+      : null;
+  const initialTicket =
+    params?.get('ticket') ||
+    (initialDemoIdx !== null ? DEMO_STEPS[initialDemoIdx].ticketId : 'SD-1001');
+  const initialKbParam = params?.get('kb');
+  const initialKb = initialKbParam ? KB_CATALOG[initialKbParam] ?? null : null;
+  const initialSim = params?.get('sim') === 'open' || params?.get('sim') === 'mdc';
+  const initialSimPreset = params?.get('sim') === 'mdc' ? 'mdc-switch' : undefined;
+
+  const [activeTab, setActiveTab] = useState<'queue' | 'rules'>(initialTab);
   const [clockOffsetMin, setClockOffsetMin] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [priorityFilter, setPriorityFilter] = useState<'ALL' | Priority>('ALL');
@@ -87,10 +107,10 @@ export const App: React.FC = () => {
   const [ruleFilter, setRuleFilter] = useState<string>('ALL');
   const [mdcOnly, setMdcOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'sla_urgent' | 'priority' | 'id'>('sla_urgent');
-  const [selectedId, setSelectedId] = useState<string>('SD-1001');
-  const [activeKb, setActiveKb] = useState<KbArticle | null>(null);
-  const [simOpen, setSimOpen] = useState<boolean>(false);
-  const [demoStepIdx, setDemoStepIdx] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<string>(initialTicket);
+  const [activeKb, setActiveKb] = useState<KbArticle | null>(initialKb);
+  const [simOpen, setSimOpen] = useState<boolean>(initialSim);
+  const [demoStepIdx, setDemoStepIdx] = useState<number | null>(initialDemoIdx);
 
   const currentClockIso = useMemo(
     () => shiftClockIso(DEFAULT_SNAPSHOT_CLOCK_ISO, clockOffsetMin),
@@ -621,6 +641,7 @@ export const App: React.FC = () => {
       <RuleSimulatorModal
         open={simOpen}
         clockIso={currentClockIso}
+        initialPreset={initialSimPreset}
         onClose={() => setSimOpen(false)}
       />
     </div>
