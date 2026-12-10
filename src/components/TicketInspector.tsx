@@ -24,8 +24,11 @@ export const TicketInspector: React.FC<TicketInspectorProps> = ({ item, onOpenKb
 
   if (!item) {
     return (
-      <aside className="inspector-panel">
-        <p style={{ color: '#64748b' }}>Select a ticket from the queue to inspect deterministic triage evidence.</p>
+      <aside className="inspector-panel" aria-label="Ticket Triage Inspector">
+        <p style={{ color: '#64748b' }}>
+          No ticket selected. Adjust the filters or select a ticket from the queue to inspect deterministic triage
+          evidence.
+        </p>
       </aside>
     );
   }
@@ -114,6 +117,12 @@ export const TicketInspector: React.FC<TicketInspectorProps> = ({ item, onOpenKb
         {sla.pauseReason && (
           <div style={{ marginTop: 6, fontSize: 11.5, color: '#334155' }}>
             <strong>External Wait:</strong> {sla.pauseReason}
+          </div>
+        )}
+        {sla.pauseReason && sla.status === 'BREACHED' && (
+          <div style={{ marginTop: 6, fontSize: 11.5, color: '#991b1b' }}>
+            <strong>Pause Not Applied:</strong> resolution deadline has passed; an external wait does not hide an
+            SLA breach.
           </div>
         )}
         {ticket.signals.externalWaitReason && triage.priority === 'P1' && (

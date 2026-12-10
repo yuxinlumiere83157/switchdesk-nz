@@ -50,6 +50,80 @@ test.describe('SwitchDesk NZ L2 Workbench E2E', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('closes the KB reader and Rule Simulator dialogs with the Escape key', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByLabel('Ticket Triage Inspector').getByRole('button', { name: /KB-102/i }).click();
+    const kbDialog = page.getByRole('dialog', { name: /KB-102/ });
+    await expect(kbDialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(kbDialog).toBeHidden();
+
+    await page.getByRole('button', { name: /Test Rule Engine/i }).click();
+    const simDialog = page.getByRole('dialog', { name: /Rule Simulator/ });
+    await expect(simDialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(simDialog).toBeHidden();
+  });
+
+  test('Escape closes only the top dialog when the KB reader and Rule Simulator are both open', async ({
+    page
+  }) => {
+    await page.goto('/?kb=KB-102&sim=open');
+
+    const kbDialog = page.getByRole('dialog', { name: /KB-102/ });
+    const simDialog = page.getByRole('dialog', { name: /Rule Simulator/ });
+    await expect(page.locator('dialog[aria-labelledby="kb-modal-title"]')).toBeVisible();
+    await expect(simDialog.getByRole('button', { name: 'Close' })).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(simDialog).toBeHidden();
+    await expect(kbDialog.getByRole('button', { name: 'Close' })).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(kbDialog).toBeHidden();
+  });
+
+  for (const query of ['?demo=1.5', '?demo=-1', '?kb=constructor', '?kb=__proto__']) {
+    test(`ignores invalid deep-link parameter ${query} instead of crashing`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+
+      await page.goto(`/${query}`);
+      await expect(page.getByText('Showing 120 of 120 synthetic tickets')).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('an external wait does not hide an SLA breach after advancing the clock', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: '+4h' }).click();
+
+    const row = page.locator('tbody tr.queue-row', { hasText: 'SD-1030' });
+    await expect(row).toHaveClass(/sla-BREACHED/);
+    await row.click();
+
+    const inspector = page.getByLabel('Ticket Triage Inspector');
+    await expect(inspector).toContainText('Breached by');
+    await expect(inspector).toContainText('External Wait:');
+    await expect(inspector).toContainText('Pause Not Applied');
+  });
+
+  test('shows an empty inspector (not an unrelated ticket) when filters match nothing', async ({
+    page
+  }) => {
+    await page.goto('/');
+
+    await page.getByPlaceholder(/Search ticket ID/i).fill('no-such-ticket');
+    await expect(page.locator('tbody tr.queue-row')).toHaveCount(0);
+
+    const inspector = page.getByLabel('Ticket Triage Inspector');
+    await expect(inspector).toContainText('No ticket selected');
+    await expect(inspector).not.toContainText('SD-1001');
+    await expect(page.getByRole('button', { name: /Total Synthetic Queue/i })).not.toHaveClass(/active/);
+  });
+
   test('evaluates rule precedence conflict and MDC override live in Rule Simulator', async ({
     page
   }) => {
@@ -74,5 +148,36 @@ test.describe('SwitchDesk NZ L2 Workbench E2E', () => {
     await expect(dialog).toContainText('RULE-001');
     await expect(dialog).toContainText('Escalate L3');
     await expect(dialog).toContainText('signals.sftpBatchStatus');
+  });
+
+  test('shows only the observed billing spike when editing the simulator by label', async ({ page }) => {
+    await page.goto('/?sim=open');
+    const dialog = page.getByRole('dialog', { name: /Rule Simulator/ });
+    await dialog.getByLabel('Switch Stage').selectOption('NONE');
+    await dialog.getByLabel('Invoice Variance (%)').fill('200');
+    await expect(dialog).toContainText('RULE-004');
+    await expect(dialog).toContainText('Invoice variance (+200%) against baseline; billing cause requires investigation.');
+  });
+  test('keeps keyboard focus inside the simulator and restores it on close', async ({ page }) => {
+    await page.goto('/');
+    const trigger = page.getByRole('button', { name: /Test Rule Engine/ });
+    await trigger.click();
+
+    const dialog = page.getByRole('dialog', { name: /Rule Simulator/ });
+    const close = dialog.getByRole('button', { name: 'Close' });
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.getByLabel('Portal Error Code')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+
+    await dialog.getByLabel('Invoice Variance (%)').focus();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    await trigger.press('Enter');
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(trigger).toBeFocused();
   });
 });

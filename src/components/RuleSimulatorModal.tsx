@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { FlaskConical, ShieldAlert, X } from 'lucide-react';
 import { classifyTicket } from '../engine';
 import type { MeterType, SupportTicket, SwitchStage } from '../engine';
+import { Modal } from './Modal';
 
 interface RuleSimulatorModalProps {
   open: boolean;
@@ -135,13 +136,13 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
+    <Modal titleId="sim-modal-title" onClose={onClose}>
+      <div className="modal-sheet">
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <FlaskConical size={18} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
+              <div id="sim-modal-title" style={{ fontWeight: 700, fontSize: 14 }}>
                 Live Deterministic Rule Simulator (Zero LLM)
               </div>
               <div style={{ fontSize: 11.5, color: '#94a3b8' }}>
@@ -149,9 +150,11 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
               </div>
             </div>
           </div>
-          <button type="button" className="btn btn-ghost-dark" onClick={onClose}>
-            <X size={15} /> Close
-          </button>
+          <form method="dialog">
+            <button type="submit" className="btn btn-ghost-dark">
+              <X size={15} /> Close
+            </button>
+          </form>
         </div>
 
         <div className="modal-body">
@@ -247,8 +250,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                   <div className="form-field">
-                    <label>Switch Stage</label>
+                    <label htmlFor="sim-switch-stage">Switch Stage</label>
                     <select
+                      id="sim-switch-stage"
                       className="filter-select"
                       value={state.switchStage}
                       onChange={(e) =>
@@ -262,8 +266,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
                     </select>
                   </div>
                   <div className="form-field">
-                    <label>Switch Age (Business Days)</label>
+                    <label htmlFor="sim-switch-age">Switch Age (Business Days)</label>
                     <input
+                      id="sim-switch-age"
                       type="number"
                       min={0}
                       max={30}
@@ -281,8 +286,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                   <div className="form-field">
-                    <label>Affected ICP Count</label>
+                    <label htmlFor="sim-affected-icps">Affected ICP Count</label>
                     <input
+                      id="sim-affected-icps"
                       type="number"
                       min={1}
                       max={100}
@@ -294,8 +300,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
                     />
                   </div>
                   <div className="form-field">
-                    <label>Invoice Variance (%)</label>
+                    <label htmlFor="sim-invoice-variance">Invoice Variance (%)</label>
                     <input
+                      id="sim-invoice-variance"
                       type="number"
                       min={0}
                       max={1000}
@@ -310,8 +317,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                   <div className="form-field">
-                    <label>Invoice Amount (NZD)</label>
+                    <label htmlFor="sim-invoice-amount">Invoice Amount (NZD)</label>
                     <input
+                      id="sim-invoice-amount"
                       type="number"
                       min={0}
                       max={10000}
@@ -323,8 +331,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
                     />
                   </div>
                   <div className="form-field">
-                    <label>Portal Error Code</label>
+                    <label htmlFor="sim-portal-error">Portal Error Code</label>
                     <select
+                      id="sim-portal-error"
                       className="filter-select"
                       value={state.portalErrorCode}
                       onChange={(e) => setState((s) => ({ ...s, portalErrorCode: e.target.value }))}
@@ -404,6 +413,6 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

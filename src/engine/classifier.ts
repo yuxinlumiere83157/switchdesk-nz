@@ -32,7 +32,10 @@ function applyPriorityModifiers(
     ticket.signals.dunningNoticeActive ||
     ticket.signals.switchStage === 'NT_SENT' ||
     ticket.signals.switchStage === 'AN_RECEIVED' ||
-    ticket.signals.sftpBatchStatus === 'FAILED';
+    // Same gateway-fault predicate as RULE-001: a stalled batch blocks the MDC's switch
+    // file just as a failed one does.
+    ticket.signals.sftpBatchStatus === 'FAILED' ||
+    ticket.signals.sftpBatchStatus === 'STALLED';
 
   if (ticket.medicallyDependentCustomer && mdcHighRiskContext && finalPriority !== 'P1') {
     const next = upgradePriority(finalPriority, 'P1');
@@ -42,7 +45,7 @@ function applyPriorityModifiers(
       fromPriority: finalPriority,
       toPriority: next,
       reason:
-        'Workbench policy inspired by Part 11A Consumer Care Obligations (precautionary MDC protection): active switching, dunning, or disconnection risk on an MDC ICP elevates priority to P1 and disables external SLA pause.'
+        'Workbench policy inspired by Part 11A Consumer Care Obligations (precautionary MDC protection): active switching, a failed or stalled Registry SFTP batch, dunning, or disconnection risk on an MDC ICP elevates priority to P1 and disables external SLA pause.'
     });
     finalPriority = next;
   }

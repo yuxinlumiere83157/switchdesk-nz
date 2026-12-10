@@ -31,9 +31,9 @@ Requires **Node.js 20+** and **npm**:
 Other commands:
 
 ```bash
-npm test              # Run 29 unit & dataset-guard tests (Vitest)
+npm test              # Run 48 unit & dataset-guard tests (Vitest)
 npx playwright install chromium   # One-time: install the browser used by E2E tests
-npm run test:e2e      # Run 3 Playwright end-to-end browser tests (run npm run build first)
+npm run test:e2e      # Run 13 Playwright end-to-end browser tests (run npm run build first)
 npm run triage        # Print L2 shift-handover summary table in the terminal
 npm run build         # Strict TypeScript check + static production bundle
 npm run generate:data # Deterministically regenerate src/data/tickets.json
@@ -74,19 +74,19 @@ Rules in [`src/engine/rules.ts`](src/engine/rules.ts) execute strictly in ascend
 | Order | Rule ID | Root Cause Pattern | Default Priority | Escalation Tier | Linked KBs |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 10 | `RULE-001` | Registry SFTP Batch Failure / Synthetic Gateway Rejection (`SIM_E014_SCHEMA`, `SIM_E027_LOCK`, `SIM_E041_AUTH`) | P2 (P1 if `>= 5` ICPs or `SIM_E041_AUTH`) | **L3** | `KB-102`, `KB-101` |
-| 20 | `RULE-002` | ICP Switch Stuck Past Workbench Window (`NT >= 3 BD`, `AN >= 10 BD`, or AN codes `PD`/`OC`/`MU`) | P3 (P2 if `>= 12 BD`) | **L2** | `KB-101` |
-| 30 | `RULE-003` | Post-Switch Read Dispute (`RR`/`AC` renegotiation `>= 200 kWh`) | P3 (P2 if `>= $500` or `>= 1000 kWh`) | **L2** | `KB-103`, `KB-101` |
-| 40 | `RULE-004` | Billing Anomaly — Register Rollover or Multiplier Spike (`>= 200%`) | P2 (P1 if DD `< 24h` & `>= $1000` or multi-ICP) | **L2 / L3** | `KB-105` |
+| 20 | `RULE-002` | ICP Switch Stuck Past Workbench Window (`NT >= 3 BD`, `AN >= 10 BD`, or AN codes `PD`/`OC`/`MU`) | P3 (P2 if `>= 12 BD` or disconnection risk) | **L2** | `KB-101` |
+| 30 | `RULE-003` | Post-Switch Read Dispute (read variance `>= 200 kWh` **or** `AC` rejected the `RR`) | P3 (P2 if `>= $500` or `>= 1000 kWh`) | **L2** | `KB-103`, `KB-101` |
+| 40 | `RULE-004` | Billing Anomaly — Register Rollover flag, Multiplier Mismatch flag, or Spike `>= 200%` (any one) | P2 (P1 if DD `< 24h` & `>= $1000`, or multiplier mismatch on `>= 3` ICPs) | **L2 / L3** | `KB-105` |
 | 50 | `RULE-005` | Billing Anomaly — Duplicate Charge / Overlapping Bill Period | P3 (P2 if DD `< 24h`) | **L2** | `KB-105` |
-| 60 | `RULE-006` | Missing AMI / HHR Interval Reads — MEP Comms Fault (`>= 5 days`) | P3 (P2 if `>= 14 days` or Commercial) | **L2** | `KB-104` |
+| 60 | `RULE-006` | Missing AMI / HHR Interval Reads — MEP Comms Fault (`>= 5 days` + `NO_SIGNAL`/`INTERMITTENT`/`MODEM_FAULT`) | P3 (P2 if `>= 14 days` or Commercial) | **L2** | `KB-104` |
 | 70 | `RULE-007` | Stale Estimated Reads — Physical Access Issue on Legacy NHH Meter | P4 (P3 if `>= 6` estimates) | **L1** | `KB-104` |
 | 80 | `RULE-008` | Solar / Distributed Generation Export Tariff Unmapped | P3 | **L2** | `KB-106` |
-| 90 | `RULE-009` | Direct Debit / Payment Allocation Failure & Bank Parser Error | P3 (P2 dunning / P1 batch parser) | **L2 / L3** | `KB-105` |
+| 90 | `RULE-009` | Direct Debit / Payment Allocation Failure & Bank Parser Error | P3 (P2 dunning or parser fault `< 5` ICPs / P1 parser fault `>= 5` ICPs) | **L2 / L3** | `KB-105` |
 | 100 | `RULE-010` | Customer Portal Auth (`MFA_LOCKOUT`, `AUTH_401_ICP_UNLINKED`, `SSO_503`) | P4 / P3 / P1 | **L1 / L2 / L3** | `KB-106` |
 | 999 | `RULE-999` | Unclassified Fallback — Manual L2 Investigation (surfaces near-miss clues) | P3 | **L2** | `KB-101`, `KB-105` |
 
 ### Cross-Cutting Safety Modifiers (Workbench Policy)
-- **`MOD-MDC-01` (Medically Dependent Consumer Safety Override):** Inspired by the precautionary approach and non-payment disconnection protections in **Part 11A (Consumer Care Obligations)** of the Code. Any `medicallyDependentCustomer == true` ticket with active switching, SFTP failure, dunning, or disconnection risk is elevated to **P1 Critical**, disables `PAUSED_EXTERNAL` SLA pausing, and routes at least to **L2**.
+- **`MOD-MDC-01` (Medically Dependent Consumer Safety Override):** Inspired by the precautionary approach and non-payment disconnection protections in **Part 11A (Consumer Care Obligations)** of the Code. Any `medicallyDependentCustomer == true` ticket with active switching, a failed or stalled SFTP batch (`FAILED`/`STALLED`), dunning, or disconnection risk is elevated to **P1 Critical**, disables `PAUSED_EXTERNAL` SLA pausing, and routes at least to **L2**.
 - **`MOD-DISC-02` (Disconnection Risk Elevation):** Any non-MDC ticket with `disconnectionRisk == true` is upgraded from P3/P4 to **P2 High**.
 
 ---
@@ -116,7 +116,7 @@ All KB articles in `docs/kb/` are imported directly into the React workbench via
 2. **Walk Through the Guided Highlights (60s):**
    Click **`Guided Walkthrough`** in the header to step through four representative L2 decisions:
    - `SD-1001` — Systemic P1 SFTP outage -> **L3 Integration Engineering**
-   - `SD-1011` — Medically Dependent Consumer (`MOD-MDC-01`) override (`P3 -> P1`) with SLA pause blocked
+   - `SD-1011` — Medically Dependent Consumer (`MOD-MDC-01`) override (`P2 -> P1`) with SLA pause blocked
    - `SD-1045` — Register rollover bill spike with imminent Direct Debit (`>= $1,000 NZD`) -> **P1 Payment Hold**
    - `SD-1117` — Seasonal +42% winter bill hitting `RULE-999` fallback for manual L2 review
 3. **Test Precedence & Modifiers Live (45s):**
