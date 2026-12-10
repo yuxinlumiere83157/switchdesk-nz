@@ -3,14 +3,14 @@
 - **KB ID:** `KB-106`
 - **Category:** Implementation, Tariff Configuration & Digital Portal
 - **Applies To:** `RULE-008`, `RULE-010`
-- **Audience:** L2 Implementation / Digital App Support & L1 Service Desk — Rimu Energy (Fictional)
+- **Audience:** L2 Implementation / Digital App Support & L1 Service Desk — Rimu Energy (`ZRMU`, Fictional)
 
 ---
 
 ## Part A: Unmapped Solar / Distributed Generation Export Tariff (`RULE-008`)
 
 ### Symptoms
-- Customer has active solar PV (`hasDistributedGenSolar == true`) and an active export (I-flow) register on the Registry/MEP (`exportRegisterPresent == true`), but bills show zero export credits (`exportTariffMapped == false`).
+- Customer has active solar PV (`hasDistributedGenSolar == true`) and an active export (injection) register on the Registry/MEP (`exportRegisterPresent == true`), but bills show zero export credits (`exportTariffMapped == false`).
 
 ### Resolution (L2 Implementation & Tariff Config)
 1. Confirm export register serial number and flow direction (`I` — Injection) in Registry metering records.

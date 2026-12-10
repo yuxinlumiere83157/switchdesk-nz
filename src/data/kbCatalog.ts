@@ -16,7 +16,7 @@ export interface KbArticle {
 export const KB_CATALOG: Record<string, KbArticle> = {
   'KB-101': {
     id: 'KB-101',
-    title: 'Resolving Stuck ICP Switches (NT / AN / CS Schedule 11.3 Delays)',
+    title: 'Resolving Stuck ICP Switches (NT / AN / CS Switching Delays)',
     category: 'ICP Switching',
     repoPath: 'docs/kb/KB-101-icp-switch-stuck-nt-an-cs.md',
     content: kb101Raw

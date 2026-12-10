@@ -3,21 +3,22 @@
 - **KB ID:** `KB-103`
 - **Category:** ICP Switching & Billing Reconciliation
 - **Applies To:** `RULE-003`
-- **Audience:** L2 Switching & Billing Reconciliation — Rimu Energy (Fictional)
+- **Audience:** L2 Switching & Billing Reconciliation — Rimu Energy (`ZRMU`, Fictional)
+- **Context:** A simplified model inspired by Schedule 11.3 switch event meter reading dispute provisions.
 
 ---
 
 ## Symptoms
-- Switch reached `CS_COMPLETED`, but the customer's first bill or actual opening read differs from the losing trader's `CS` closing read by **>= 250 kWh**.
-- An `RR` (Replacement Reading) file was transmitted (`RR_SENT`) and rejected by the losing trader via an `AC` response (`REJECTED_AC`).
+- Switch reached `CS_COMPLETED`, but the customer's verified opening read differs from the losing trader's `CS` closing read by **>= 200 kWh** (inspired by the Schedule 11.3 threshold for disputing switch event meter readings within **4 calendar months** of switch completion notice).
+- An `RR` (Replacement Reading) file was transmitted (`RR_SENT`) and declined by the losing trader via an `AC` response (`REJECTED_AC`). Under Schedule 11.3, the losing trader has **5 business days** to advise non-acceptance via `AC`.
 
 ## Diagnostic Checks
-1. Pull the `CS` closing read, first validated MEP actual read (or timestamped customer photo read), and historical daily kWh burn rate.
-2. Confirm whether the losing trader used an **Estimated (E)** read on `CS` rather than an **Actual (A)** read.
-3. Check invoice value (`invoiceAmountNzd`). Disputes >= `$500 NZD` or >= `1,000 kWh` require **P2 High** priority and an immediate collection hold on the disputed portion.
+1. Compare the `CS` closing read, first validated MEP actual read (or timestamped customer photo read), and historical daily kWh burn rate.
+2. Confirm whether the losing trader supplied an **Estimated** read on `CS` rather than an **Actual** read.
+3. Check invoice value (`invoiceAmountNzd`). In this workbench, disputes >= `$500 NZD` or >= `1,000 kWh` are elevated to **P2 High** so the disputed portion can be placed on hold before collection.
 
 ## Resolution Steps
-1. Place disputed invoice balance on a 14-day payment/dunning hold so the customer is not over-debited during renegotiation.
+1. Place the disputed invoice portion on a temporary payment/dunning hold during renegotiation.
 2. Calculate the interpolated actual switch-date read and transmit an `RR` file to the losing trader.
-3. If `rrStatus == REJECTED_AC`, attach photo/MEP interval evidence and escalate bilaterally to the losing trader's switching dispute desk.
-4. Once `ACCEPTED_AC` is received, update opening read in billing, credit the disputed invoice, and issue a corrected bill.
+3. If `rrStatus == REJECTED_AC`, attach photo/MEP interval evidence and follow up bilaterally with the losing trader's switching dispute desk.
+4. Once `ACCEPTED_AC` is received (or accepted by lapse after 5 BD), update the opening read in billing, credit the disputed invoice, and issue a corrected bill.
