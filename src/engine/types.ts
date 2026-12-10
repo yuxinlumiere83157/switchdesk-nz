@@ -80,9 +80,9 @@ export interface SupportTicket {
   medicallyDependentCustomer: boolean;
   disconnectionRisk: boolean;
   meterType: MeterType;
-  losingTraderCode: 'KAKA' | 'WEKA' | 'PUKE' | 'TAKA' | null;
-  mepCode: 'MTRN' | 'SMRT' | 'KMET';
-  distributorCode: 'AKDN' | 'WGDN' | 'CHDN' | 'OTDN';
+  losingTraderCode: 'ZTR1' | 'ZTR2' | 'ZTR3' | 'ZTR4' | null;
+  mepCode: 'ZMP1' | 'ZMP2' | 'ZMP3';
+  distributorCode: 'ZDN1' | 'ZDN2' | 'ZDN3' | 'ZDN4';
   signals: TicketSignals;
 }
 

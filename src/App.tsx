@@ -39,13 +39,13 @@ const DEMO_STEPS: DemoStep[] = [
   {
     title: 'Step 1/4: Breached P1 Registry SFTP Outage (L3)',
     description:
-      'RULE-001 detects E041_AUTH_EXPIRED blocking multiple ICPs, flags SLA BREACHED in crimson, and provides an L3 handoff checklist + KB-102.',
+      'RULE-001 detects synthetic gateway error SIM_E041_AUTH blocking multiple ICPs, highlights SLA BREACHED in crimson, and provides an L3 handoff checklist + KB-102.',
     ticketId: 'SD-1001'
   },
   {
     title: 'Step 2/4: Medically Dependent Customer (MDC) Safety Override',
     description:
-      'SD-1011 is a stuck NT switch (base P3), automatically elevated to P1 by MOD-MDC-01 with external SLA pause disabled under NZ Consumer Care principles.',
+      'SD-1011 is a stuck NT switch (base P3), elevated to P1 by workbench policy MOD-MDC-01 (inspired by Part 11A Consumer Care Obligations) with external SLA pause disabled.',
     ticketId: 'SD-1011'
   },
   {
@@ -280,8 +280,8 @@ export const App: React.FC = () => {
       <div className="transparency-bar">
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <ShieldCheck size={15} />
-          <strong>100% Synthetic Data & Deterministic Rules (No LLM):</strong> All 120 tickets, 999-prefixed ICPs,
-          and counterparty codes (KAKA / WEKA / PUKE / TAKA / MTRN) are fictional portfolio fixtures.
+          <strong>100% Synthetic Data & Deterministic Rules (No LLM):</strong> A simplified model inspired by
+          NZ electricity retail ops — all 120 tickets, 999-prefixed ICPs, and Z-prefixed codes (ZRMU / ZTR1–4 / ZMP1–3 / ZDN1–4) are fictional.
         </span>
         <span className="mono" style={{ fontSize: 11.5 }}>
           Engine: 10 ordered rules + 2 safety modifiers + RULE-999 fallback
@@ -438,7 +438,7 @@ export const App: React.FC = () => {
             <div className="kpi-value" style={{ color: '#6d28d9' }}>
               {kpis.mdc}
             </div>
-            <div className="kpi-sub">NZ Consumer Care override</div>
+            <div className="kpi-sub">Part 11A-inspired override</div>
           </button>
         </section>
 

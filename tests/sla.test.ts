@@ -36,10 +36,10 @@ describe('SLA evaluation engine', () => {
       '2026-03-17T08:00:00+13:00',
       'P3',
       DEFAULT_SNAPSHOT_CLOCK_ISO,
-      'Awaiting MEP MTRN field technician site visit'
+      'Awaiting MEP ZMP1 field technician site visit'
     );
     expect(res.status).toBe('PAUSED_EXTERNAL');
-    expect(res.pauseReason).toContain('MEP MTRN');
+    expect(res.pauseReason).toContain('MEP ZMP1');
   });
 
   it('never pauses SLA clock for P1 Critical incidents even when externalWaitReason is set', () => {
@@ -47,7 +47,7 @@ describe('SLA evaluation engine', () => {
       '2026-03-18T09:00:00+13:00',
       'P1',
       DEFAULT_SNAPSHOT_CLOCK_ISO,
-      'Awaiting losing trader KAKA response'
+      'Awaiting losing trader ZTR1 response'
     );
     expect(res.status).toBe('BREACHED');
     expect(res.pauseReason).toBeNull();

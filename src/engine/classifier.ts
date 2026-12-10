@@ -24,9 +24,9 @@ function applyPriorityModifiers(
   let finalPriority: Priority = basePriority;
   const modifiers: PriorityModifier[] = [];
 
-  // MOD-MDC-01: NZ Electricity Authority Consumer Care Guidelines safety override.
-  // Any Medically Dependent Customer (MDC) with disconnection risk, stuck switch,
-  // or payment dunning is automatically elevated to P1 Critical.
+  // MOD-MDC-01: Operational safety override inspired by the precautionary approach
+  // in Part 11A (Consumer Care Obligations) of the Electricity Industry Participation Code 2010.
+  // Elevating to P1 and disabling SLA pause are this workbench's own design choices.
   const mdcHighRiskContext =
     ticket.disconnectionRisk ||
     ticket.signals.dunningNoticeActive ||
@@ -42,7 +42,7 @@ function applyPriorityModifiers(
       fromPriority: finalPriority,
       toPriority: next,
       reason:
-        'Under NZ Consumer Care Guidelines, active switching, dunning, or disconnection risk on an MDC ICP mandates immediate P1 handling and disables external SLA pause.'
+        'Workbench policy inspired by Part 11A Consumer Care Obligations (precautionary MDC protection): active switching, dunning, or disconnection risk on an MDC ICP elevates priority to P1 and disables external SLA pause.'
     });
     finalPriority = next;
   }
@@ -85,7 +85,7 @@ function collectFallbackEvidence(ticket: SupportTicket): EvidenceItem[] {
       field: 'signals.missingReadDays',
       observedValue: `${s.missingReadDays} days (${s.mepCommsStatus ?? 'UNKNOWN'})`,
       condition: 'Below >= 5 days + unhealthy comms rule',
-      explanation: 'Partial read delay observed; verify whether delayed EIEP1 file arrives in next overnight batch.'
+      explanation: 'Partial read delay observed; verify whether delayed MEP/MDM read file arrives in next overnight batch.'
     });
   }
   if (typeof s.invoiceVariancePct === 'number' && s.invoiceVariancePct > 0) {

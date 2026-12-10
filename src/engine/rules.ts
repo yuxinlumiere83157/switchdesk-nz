@@ -64,7 +64,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       }
 
       const affectedCount = s.affectedIcpCount ?? 1;
-      const isSystemic = affectedCount >= 5 || s.registryAckCode === 'E041_AUTH_EXPIRED';
+      const isSystemic = affectedCount >= 5 || s.registryAckCode === 'SIM_E041_AUTH';
       if (affectedCount > 1) {
         evidence.push(
           ev(
@@ -84,7 +84,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
         basePriority,
         priorityRationale: isSystemic
           ? 'Multiple ICPs or shared SFTP auth credentials blocked; triggers P1 systemic incident SLA.'
-          : 'Switch file rejected at Registry interface; requires P2 intervention to avoid Schedule 11.3 breach.',
+          : 'Switch file rejected at simulated Registry interface; requires P2 intervention to investigate before Schedule 11.3 timeframes elapse.',
         matchedEvidence: evidence,
         escalation: {
           tier: 'L3',
@@ -158,12 +158,12 @@ export const TRIAGE_RULES: RuleDefinition[] = [
 
       return {
         rootCauseSummary: ntOverdue
-          ? `Losing trader (${ticket.losingTraderCode ?? 'N/A'}) has not returned AN acknowledgement after ${age} business days.`
+          ? `Losing trader (${ticket.losingTraderCode ?? 'N/A'}) has not returned AN advice notice after ${age} business days.`
           : `Switch stalled post-AN (${s.anResponseCode ?? 'no CS'}) for ${age} business days; completion file (CS) overdue.`,
         basePriority,
         priorityRationale: highUrgency
-          ? 'Switch exceeds maximum Schedule 11.3 completion threshold or carries disconnection risk.'
-          : 'Switch requires active L2 follow-up with losing trader switching desk before regulatory breach.',
+          ? 'Switch exceeds this workbench’s 12-business-day L2 escalation threshold or carries disconnection risk.'
+          : 'Switch exceeds this workbench’s simplified Schedule 11.3 follow-up threshold and requires L2 chase.',
         matchedEvidence: evidence,
         escalation: {
           tier: 'L2',
@@ -187,9 +187,9 @@ export const TRIAGE_RULES: RuleDefinition[] = [
     category: 'ICP_SWITCHING',
     order: 30,
     description:
-      'Flags completed switches where opening/closing meter read variance exceeds 250 kWh and requires or failed an RR (Replacement Reading) / AC renegotiation.',
+      'Flags completed switches where opening/closing meter read variance is >= 200 kWh (inspired by Schedule 11.3 read-dispute threshold) and requires or failed an RR (Replacement Reading) / AC renegotiation.',
     conditionSummary:
-      'switchStage in [CS_COMPLETED, RR_SENT] && (switchReadVarianceKwh >= 250 || rrStatus == REJECTED_AC)',
+      'switchStage in [CS_COMPLETED, RR_SENT] && (switchReadVarianceKwh >= 200 || rrStatus == REJECTED_AC)',
     defaultPriority: 'P3',
     defaultEscalationTier: 'L2',
     recommendedKbIds: ['KB-103', 'KB-101'],
@@ -199,7 +199,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
       const variance = s.switchReadVarianceKwh ?? 0;
       const rrRejected = s.rrStatus === 'REJECTED_AC';
 
-      if (!validStage || (variance < 250 && !rrRejected)) {
+      if (!validStage || (variance < 200 && !rrRejected)) {
         return null;
       }
 
@@ -213,7 +213,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
         ev(
           'signals.switchReadVarianceKwh',
           `${variance} kWh`,
-          '>= 250 kWh threshold',
+          '>= 200 kWh threshold',
           'Material variance between losing trader CS closing read and verified opening read.'
         )
       ];
@@ -465,7 +465,7 @@ export const TRIAGE_RULES: RuleDefinition[] = [
           'signals.missingReadDays',
           `${missingDays} days`,
           '>= 5 consecutive days',
-          `Zero validated EIEP1/MDM interval files received for ${missingDays} days.`
+          `Zero validated MEP/MDM interval read files received for ${missingDays} days.`
         ),
         ev(
           'signals.mepCommsStatus',

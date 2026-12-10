@@ -45,22 +45,22 @@ const DISTRIBUTOR_BY_REGION: Record<
   FictionalRegion,
   { code: SupportTicket['distributorCode']; icpTag: string }
 > = {
-  Auckland: { code: 'AKDN', icpTag: 'WL' },
-  Waikato: { code: 'AKDN', icpTag: 'WL' },
-  'Bay of Plenty': { code: 'AKDN', icpTag: 'WL' },
-  Wellington: { code: 'WGDN', icpTag: 'CS' },
-  Canterbury: { code: 'CHDN', icpTag: 'PD' },
-  Otago: { code: 'OTDN', icpTag: 'SG' }
+  Auckland: { code: 'ZDN1', icpTag: 'Z1' },
+  Waikato: { code: 'ZDN1', icpTag: 'Z1' },
+  'Bay of Plenty': { code: 'ZDN1', icpTag: 'Z1' },
+  Wellington: { code: 'ZDN2', icpTag: 'Z2' },
+  Canterbury: { code: 'ZDN3', icpTag: 'Z3' },
+  Otago: { code: 'ZDN4', icpTag: 'Z4' }
 };
 
 const LOSING_TRADERS: readonly NonNullable<SupportTicket['losingTraderCode']>[] = [
-  'KAKA',
-  'WEKA',
-  'PUKE',
-  'TAKA'
+  'ZTR1',
+  'ZTR2',
+  'ZTR3',
+  'ZTR4'
 ];
 
-const MEPS: readonly SupportTicket['mepCode'][] = ['MTRN', 'SMRT', 'KMET'];
+const MEPS: readonly SupportTicket['mepCode'][] = ['ZMP1', 'ZMP2', 'ZMP3'];
 
 const SEGMENTS: readonly CustomerSegment[] = [
   'Residential',
@@ -120,10 +120,10 @@ function generateTickets(): SupportTicket[] {
   };
 
   // 1) RULE-001: Registry SFTP Batch Failure / Rejected Switch File (10 tickets)
-  const ackCodes = ['E014_SCHEMA_INVALID', 'E027_PARTICIPANT_LOCK', 'E041_AUTH_EXPIRED'] as const;
+  const ackCodes = ['SIM_E014_SCHEMA', 'SIM_E027_LOCK', 'SIM_E041_AUTH'] as const;
   for (let i = 0; i < 10; i += 1) {
     const systemic = i < 3;
-    const ackCode = systemic ? (i === 0 ? 'E041_AUTH_EXPIRED' : 'E014_SCHEMA_INVALID') : pick(ackCodes.slice(0, 2));
+    const ackCode = systemic ? (i === 0 ? 'SIM_E041_AUTH' : 'SIM_E014_SCHEMA') : pick(ackCodes.slice(0, 2));
     const affected = systemic ? randInt(7, 24) : 1;
     const ageMin = systemic
       ? i === 0
@@ -345,7 +345,7 @@ function generateTickets(): SupportTicket[] {
     pushTicket({
       createdAt: minutesAgoIso(ageMin),
       summary: `Missing AMI interval reads for ${missingDays} days — MEP ${mep} (${comms})`,
-      description: `Zero validated EIEP1 interval read files received in MDM for ${missingDays} consecutive days; fictional MEP ${mep} diagnostics report ${comms}.`,
+      description: `Zero validated MEP/MDM interval read files received for ${missingDays} consecutive days; fictional MEP ${mep} diagnostics report ${comms}.`,
       customerSegment: severe && i % 2 === 0 ? 'Commercial' : pick(SEGMENTS),
       medicallyDependentCustomer: false,
       disconnectionRisk: false,

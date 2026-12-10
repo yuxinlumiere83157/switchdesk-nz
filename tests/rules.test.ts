@@ -5,7 +5,7 @@ import type { SupportTicket } from '../src/engine';
 function makeTicket(overrides: Partial<SupportTicket> = {}): SupportTicket {
   return {
     id: 'SD-TEST-001',
-    icp: '9990012345WL4A2',
+    icp: '9990012345Z14A2',
     createdAt: '2026-03-18T12:00:00+13:00',
     summary: 'Synthetic test ticket',
     description: 'Synthetic test description for deterministic rule verification.',
@@ -14,9 +14,9 @@ function makeTicket(overrides: Partial<SupportTicket> = {}): SupportTicket {
     medicallyDependentCustomer: false,
     disconnectionRisk: false,
     meterType: 'AMI_HHR',
-    losingTraderCode: 'KAKA',
-    mepCode: 'MTRN',
-    distributorCode: 'AKDN',
+    losingTraderCode: 'ZTR1',
+    mepCode: 'ZMP1',
+    distributorCode: 'ZDN1',
     signals: {},
     ...overrides
   };
@@ -35,7 +35,7 @@ describe('Deterministic L2 triage rule engine', () => {
     const ticket = makeTicket({
       signals: {
         sftpBatchStatus: 'FAILED',
-        registryAckCode: 'E014_SCHEMA_INVALID',
+        registryAckCode: 'SIM_E014_SCHEMA',
         affectedIcpCount: 14
       }
     });
@@ -51,7 +51,7 @@ describe('Deterministic L2 triage rule engine', () => {
   it('RULE-001: classifies single-ICP Registry rejection as P2 L3', () => {
     const ticket = makeTicket({
       signals: {
-        registryAckCode: 'E027_PARTICIPANT_LOCK',
+        registryAckCode: 'SIM_E027_LOCK',
         affectedIcpCount: 1
       }
     });
@@ -92,7 +92,7 @@ describe('Deterministic L2 triage rule engine', () => {
     expect(result.matchedEvidence.some((e) => e.field === 'signals.anResponseCode')).toBe(true);
   });
 
-  it('RULE-003: classifies completed switch read dispute >= 250 kWh and upgrades high-value to P2', () => {
+  it('RULE-003: classifies completed switch read dispute >= 200 kWh and upgrades high-value to P2', () => {
     const ticket = makeTicket({
       signals: {
         switchStage: 'RR_SENT',
@@ -278,7 +278,7 @@ describe('Deterministic L2 triage rule engine', () => {
       signals: {
         switchStage: 'NT_SENT',
         switchAgeBusinessDays: 4,
-        externalWaitReason: 'Awaiting losing trader WEKA AN file'
+        externalWaitReason: 'Awaiting losing trader ZTR2 AN file'
       }
     });
 
@@ -309,7 +309,7 @@ describe('Deterministic L2 triage rule engine', () => {
     const dualSignal = makeTicket({
       signals: {
         sftpBatchStatus: 'FAILED',
-        registryAckCode: 'E014_SCHEMA_INVALID',
+        registryAckCode: 'SIM_E014_SCHEMA',
         switchStage: 'NT_SENT',
         switchAgeBusinessDays: 6
       }

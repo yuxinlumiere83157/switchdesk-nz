@@ -1,256 +1,256 @@
 [
   {
     "createdAt": "2026-03-18T09:35:00+13:00",
-    "summary": "Registry SFTP outbound batch rejected (E041_AUTH_EXPIRED) across 17 ICPs",
-    "description": "Synthetic batch job switch-out-20260318 failed SFTP upload to the simulated Registry interface with E041_AUTH_EXPIRED, stalling 17 customer switch files.",
+    "summary": "Registry SFTP outbound batch rejected (SIM_E041_AUTH) across 17 ICPs",
+    "description": "Synthetic batch job switch-out-20260318 failed SFTP upload to the simulated Registry interface with SIM_E041_AUTH, stalling 17 customer switch files.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": true,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 4,
       "sftpBatchStatus": "FAILED",
-      "registryAckCode": "E041_AUTH_EXPIRED",
+      "registryAckCode": "SIM_E041_AUTH",
       "affectedIcpCount": 17
     },
     "id": "SD-1001",
-    "icp": "9990107919WL816",
+    "icp": "9990107919Z1816",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:05:00+13:00",
-    "summary": "Registry SFTP outbound batch rejected (E014_SCHEMA_INVALID) across 12 ICPs",
-    "description": "Synthetic batch job switch-out-20260319 failed SFTP upload to the simulated Registry interface with E014_SCHEMA_INVALID, stalling 12 customer switch files.",
+    "summary": "Registry SFTP outbound batch rejected (SIM_E014_SCHEMA) across 12 ICPs",
+    "description": "Synthetic batch job switch-out-20260319 failed SFTP upload to the simulated Registry interface with SIM_E014_SCHEMA, stalling 12 customer switch files.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "WEKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 2,
       "sftpBatchStatus": "STALLED",
-      "registryAckCode": "E014_SCHEMA_INVALID",
+      "registryAckCode": "SIM_E014_SCHEMA",
       "affectedIcpCount": 12
     },
     "id": "SD-1002",
-    "icp": "9990115838PD091",
+    "icp": "9990115838Z3091",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T13:15:00+13:00",
-    "summary": "Registry SFTP outbound batch rejected (E014_SCHEMA_INVALID) across 8 ICPs",
-    "description": "Synthetic batch job switch-out-20260320 failed SFTP upload to the simulated Registry interface with E014_SCHEMA_INVALID, stalling 8 customer switch files.",
+    "summary": "Registry SFTP outbound batch rejected (SIM_E014_SCHEMA) across 8 ICPs",
+    "description": "Synthetic batch job switch-out-20260320 failed SFTP upload to the simulated Registry interface with SIM_E014_SCHEMA, stalling 8 customer switch files.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": true,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "TAKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 2,
       "sftpBatchStatus": "FAILED",
-      "registryAckCode": "E014_SCHEMA_INVALID",
+      "registryAckCode": "SIM_E014_SCHEMA",
       "affectedIcpCount": 8
     },
     "id": "SD-1003",
-    "icp": "9990123757CSE09",
+    "icp": "9990123757Z2E09",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T05:50:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E014_SCHEMA_INVALID)",
-    "description": "Single synthetic ICP switch file returned E014_SCHEMA_INVALID from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E014_SCHEMA)",
+    "description": "Single synthetic ICP switch file returned SIM_E014_SCHEMA from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
       "sftpBatchStatus": "STALLED",
-      "registryAckCode": "E014_SCHEMA_INVALID",
+      "registryAckCode": "SIM_E014_SCHEMA",
       "affectedIcpCount": 1
     },
     "id": "SD-1004",
-    "icp": "9990131676PD951",
+    "icp": "9990131676Z3951",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T05:50:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E027_PARTICIPANT_LOCK)",
-    "description": "Single synthetic ICP switch file returned E027_PARTICIPANT_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E027_LOCK)",
+    "description": "Single synthetic ICP switch file returned SIM_E027_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
       "sftpBatchStatus": "FAILED",
-      "registryAckCode": "E027_PARTICIPANT_LOCK",
+      "registryAckCode": "SIM_E027_LOCK",
       "affectedIcpCount": 1
     },
     "id": "SD-1005",
-    "icp": "9990139595WL55A",
+    "icp": "9990139595Z155A",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T07:55:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E027_PARTICIPANT_LOCK)",
-    "description": "Single synthetic ICP switch file returned E027_PARTICIPANT_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E027_LOCK)",
+    "description": "Single synthetic ICP switch file returned SIM_E027_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "TAKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 5,
       "sftpBatchStatus": "STALLED",
-      "registryAckCode": "E027_PARTICIPANT_LOCK",
+      "registryAckCode": "SIM_E027_LOCK",
       "affectedIcpCount": 1
     },
     "id": "SD-1006",
-    "icp": "9990147514CS7A2",
+    "icp": "9990147514Z27A2",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T07:55:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E014_SCHEMA_INVALID)",
-    "description": "Single synthetic ICP switch file returned E014_SCHEMA_INVALID from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E014_SCHEMA)",
+    "description": "Single synthetic ICP switch file returned SIM_E014_SCHEMA from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 4,
       "sftpBatchStatus": "FAILED",
-      "registryAckCode": "E014_SCHEMA_INVALID",
+      "registryAckCode": "SIM_E014_SCHEMA",
       "affectedIcpCount": 1
     },
     "id": "SD-1007",
-    "icp": "9990155433WL329",
+    "icp": "9990155433Z1329",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:23:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E027_PARTICIPANT_LOCK)",
-    "description": "Single synthetic ICP switch file returned E027_PARTICIPANT_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E027_LOCK)",
+    "description": "Single synthetic ICP switch file returned SIM_E027_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "WEKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 2,
       "sftpBatchStatus": "STALLED",
-      "registryAckCode": "E027_PARTICIPANT_LOCK",
+      "registryAckCode": "SIM_E027_LOCK",
       "affectedIcpCount": 1
     },
     "id": "SD-1008",
-    "icp": "9990163352SG628",
+    "icp": "9990163352Z4628",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T13:21:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E027_PARTICIPANT_LOCK)",
-    "description": "Single synthetic ICP switch file returned E027_PARTICIPANT_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E027_LOCK)",
+    "description": "Single synthetic ICP switch file returned SIM_E027_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "KAKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 2,
       "sftpBatchStatus": "FAILED",
-      "registryAckCode": "E027_PARTICIPANT_LOCK",
+      "registryAckCode": "SIM_E027_LOCK",
       "affectedIcpCount": 1
     },
     "id": "SD-1009",
-    "icp": "9990171271PD6B4",
+    "icp": "9990171271Z36B4",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T12:06:00+13:00",
-    "summary": "Outbound NT switch file rejected by Registry (E027_PARTICIPANT_LOCK)",
-    "description": "Single synthetic ICP switch file returned E027_PARTICIPANT_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
+    "summary": "Outbound NT switch file rejected by Registry (SIM_E027_LOCK)",
+    "description": "Single synthetic ICP switch file returned SIM_E027_LOCK from simulated Registry ACK processor; automated retry exhausted after 3 attempts.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "WEKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 5,
       "sftpBatchStatus": "STALLED",
-      "registryAckCode": "E027_PARTICIPANT_LOCK",
+      "registryAckCode": "SIM_E027_LOCK",
       "affectedIcpCount": 1
     },
     "id": "SD-1010",
-    "icp": "9990179190WL6F8",
+    "icp": "9990179190Z16F8",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T09:55:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 9 business days (losing trader WEKA)",
-    "description": "Medically Dependent Customer (MDC) move-in switch from fictional trader WEKA has not progressed within Schedule 11.3 timelines; urgent continuity verification required.",
+    "summary": "ICP switch stalled at NT_SENT for 9 business days (losing trader ZTR2)",
+    "description": "Medically Dependent Customer (MDC) move-in switch from fictional trader ZTR2 has not progressed within Schedule 11.3 timelines; urgent continuity verification required.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": true,
     "disconnectionRisk": true,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "WEKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 9,
       "anResponseCode": null,
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader WEKA response (cannot pause P1 MDC)"
+      "externalWaitReason": "Awaiting losing trader ZTR2 response (cannot pause P1 MDC)"
     },
     "id": "SD-1011",
-    "icp": "9990187109WLC63",
+    "icp": "9990187109Z1C63",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:12:00+13:00",
     "summary": "ICP switch stuck post-AN (OC) for 14 business days",
-    "description": "Medically Dependent Customer (MDC) move-in switch from fictional trader KAKA has not progressed within Schedule 11.3 timelines; urgent continuity verification required.",
+    "description": "Medically Dependent Customer (MDC) move-in switch from fictional trader ZTR1 has not progressed within Schedule 11.3 timelines; urgent continuity verification required.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": true,
     "disconnectionRisk": true,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "KAKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 14,
@@ -259,20 +259,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1012",
-    "icp": "9990195028WL181",
+    "icp": "9990195028Z1181",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T13:00:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader PUKE)",
-    "description": "Medically Dependent Customer (MDC) move-in switch from fictional trader PUKE has not progressed within Schedule 11.3 timelines; urgent continuity verification required.",
+    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader ZTR3)",
+    "description": "Medically Dependent Customer (MDC) move-in switch from fictional trader ZTR3 has not progressed within Schedule 11.3 timelines; urgent continuity verification required.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": true,
     "disconnectionRisk": true,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
@@ -281,20 +281,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1013",
-    "icp": "9990202947WL1FF",
+    "icp": "9990202947Z11FF",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:00:00+13:00",
     "summary": "ICP switch stuck post-AN (OC) for 13 business days",
-    "description": "Synthetic customer switch from fictional losing trader PUKE has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR3 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 13,
@@ -303,20 +303,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1014",
-    "icp": "9990210866SG00D",
+    "icp": "9990210866Z400D",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-17T13:10:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 5 business days (losing trader WEKA)",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 5 business days (losing trader ZTR2)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "WEKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 5,
@@ -325,20 +325,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1015",
-    "icp": "9990218785WL2B0",
+    "icp": "9990218785Z12B0",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T07:58:00+13:00",
     "summary": "ICP switch stuck post-AN (PD) for 10 business days",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": true,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "WEKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 10,
@@ -347,20 +347,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1016",
-    "icp": "9990226704PD89A",
+    "icp": "9990226704Z389A",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-17T18:50:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 8 business days (losing trader KAKA)",
-    "description": "Synthetic customer switch from fictional losing trader KAKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 8 business days (losing trader ZTR1)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR1 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 8,
@@ -369,20 +369,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1017",
-    "icp": "9990234623WL654",
+    "icp": "9990234623Z1654",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T08:05:00+13:00",
     "summary": "ICP switch stuck post-AN (no CS) for 15 business days",
-    "description": "Synthetic customer switch from fictional losing trader KAKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR1 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 15,
@@ -391,20 +391,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1018",
-    "icp": "9990242542WLA01",
+    "icp": "9990242542Z1A01",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-17T18:50:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 4 business days (losing trader KAKA)",
-    "description": "Synthetic customer switch from fictional losing trader KAKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 4 business days (losing trader ZTR1)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR1 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "KAKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 4,
@@ -413,20 +413,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1019",
-    "icp": "9990250461CS0C2",
+    "icp": "9990250461Z20C2",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T04:06:00+13:00",
     "summary": "ICP switch stuck post-AN (no CS) for 11 business days",
-    "description": "Synthetic customer switch from fictional losing trader PUKE has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR3 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 11,
@@ -435,20 +435,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1020",
-    "icp": "9990258380CSBC2",
+    "icp": "9990258380Z2BC2",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T03:38:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 5 business days (losing trader WEKA)",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 5 business days (losing trader ZTR2)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "WEKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 5,
@@ -457,20 +457,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1021",
-    "icp": "9990266299WL203",
+    "icp": "9990266299Z1203",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T10:53:00+13:00",
     "summary": "ICP switch stuck post-AN (OC) for 12 business days",
-    "description": "Synthetic customer switch from fictional losing trader PUKE has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR3 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "PUKE",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 12,
@@ -479,20 +479,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1022",
-    "icp": "9990274218WL732",
+    "icp": "9990274218Z1732",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T04:01:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 5 business days (losing trader PUKE)",
-    "description": "Synthetic customer switch from fictional losing trader PUKE has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 5 business days (losing trader ZTR3)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR3 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 5,
@@ -501,20 +501,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1023",
-    "icp": "9990282137WLA0E",
+    "icp": "9990282137Z1A0E",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T09:00:00+13:00",
     "summary": "ICP switch stuck post-AN (MU) for 10 business days",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "WEKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 10,
@@ -523,152 +523,152 @@
       "externalWaitReason": null
     },
     "id": "SD-1024",
-    "icp": "9990290056SGFB2",
+    "icp": "9990290056Z4FB2",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T04:32:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader WEKA)",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader ZTR2)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "WEKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
       "anResponseCode": null,
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader WEKA Schedule 11.3 CS completion file"
+      "externalWaitReason": "Awaiting losing trader ZTR2 Schedule 11.3 CS completion file"
     },
     "id": "SD-1025",
-    "icp": "9990297975SG576",
+    "icp": "9990297975Z4576",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T01:12:00+13:00",
     "summary": "ICP switch stuck post-AN (AA) for 10 business days",
-    "description": "Synthetic customer switch from fictional losing trader TAKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR4 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "TAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 10,
       "anResponseCode": "AA",
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader TAKA Schedule 11.3 CS completion file"
+      "externalWaitReason": "Awaiting losing trader ZTR4 Schedule 11.3 CS completion file"
     },
     "id": "SD-1026",
-    "icp": "9990305894SG01B",
+    "icp": "9990305894Z401B",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T05:26:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader WEKA)",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader ZTR2)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "WEKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
       "anResponseCode": null,
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader WEKA Schedule 11.3 CS completion file"
+      "externalWaitReason": "Awaiting losing trader ZTR2 Schedule 11.3 CS completion file"
     },
     "id": "SD-1027",
-    "icp": "9990313813SGFC5",
+    "icp": "9990313813Z4FC5",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T12:38:00+13:00",
     "summary": "ICP switch stuck post-AN (no CS) for 15 business days",
-    "description": "Synthetic customer switch from fictional losing trader TAKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR4 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "TAKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 15,
       "anResponseCode": null,
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader TAKA Schedule 11.3 CS completion file"
+      "externalWaitReason": "Awaiting losing trader ZTR4 Schedule 11.3 CS completion file"
     },
     "id": "SD-1028",
-    "icp": "9990321732WLCB0",
+    "icp": "9990321732Z1CB0",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T02:33:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader PUKE)",
-    "description": "Synthetic customer switch from fictional losing trader PUKE has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader ZTR3)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR3 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "PUKE",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
       "anResponseCode": null,
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader PUKE Schedule 11.3 CS completion file"
+      "externalWaitReason": "Awaiting losing trader ZTR3 Schedule 11.3 CS completion file"
     },
     "id": "SD-1029",
-    "icp": "9990329651PDEF8",
+    "icp": "9990329651Z3EF8",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T09:28:00+13:00",
     "summary": "ICP switch stuck post-AN (MU) for 15 business days",
-    "description": "Synthetic customer switch from fictional losing trader TAKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR4 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "TAKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 15,
       "anResponseCode": "MU",
       "sftpBatchStatus": "OK",
-      "externalWaitReason": "Awaiting losing trader TAKA Schedule 11.3 CS completion file"
+      "externalWaitReason": "Awaiting losing trader ZTR4 Schedule 11.3 CS completion file"
     },
     "id": "SD-1030",
-    "icp": "9990337570SGC25",
+    "icp": "9990337570Z4C25",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T09:39:00+13:00",
-    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader WEKA)",
-    "description": "Synthetic customer switch from fictional losing trader WEKA has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "summary": "ICP switch stalled at NT_SENT for 3 business days (losing trader ZTR2)",
+    "description": "Synthetic customer switch from fictional losing trader ZTR2 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "WEKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 3,
@@ -677,20 +677,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1031",
-    "icp": "9990345489CS2AB",
+    "icp": "9990345489Z22AB",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T09:46:00+13:00",
     "summary": "ICP switch stuck post-AN (AA) for 16 business days",
-    "description": "Synthetic customer switch from fictional losing trader PUKE has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
+    "description": "Synthetic customer switch from fictional losing trader ZTR3 has exceeded Schedule 11.3 business-day threshold without completion file (CS).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "PUKE",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "AN_RECEIVED",
       "switchAgeBusinessDays": 16,
@@ -699,20 +699,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1032",
-    "icp": "9990353408CSFA1",
+    "icp": "9990353408Z2FA1",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T06:05:00+13:00",
-    "summary": "Switch read dispute: WEKA rejected RR via AC (1400 kWh variance)",
-    "description": "Completed synthetic switch from WEKA shows 1400 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $703 NZD).",
+    "summary": "Switch read dispute: ZTR2 rejected RR via AC (1400 kWh variance)",
+    "description": "Completed synthetic switch from ZTR2 shows 1400 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $703 NZD).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "WEKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "RR_SENT",
       "switchReadVarianceKwh": 1400,
@@ -721,20 +721,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1033",
-    "icp": "9990361327WL127",
+    "icp": "9990361327Z1127",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T07:50:00+13:00",
     "summary": "Post-switch opening read variance of 1719 kWh requires RR submission",
-    "description": "Completed synthetic switch from PUKE shows 1719 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $784 NZD).",
+    "description": "Completed synthetic switch from ZTR3 shows 1719 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $784 NZD).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "PUKE",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 1719,
@@ -743,20 +743,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1034",
-    "icp": "9990369246WL0F7",
+    "icp": "9990369246Z10F7",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:57:00+13:00",
     "summary": "Post-switch opening read variance of 1598 kWh requires RR submission",
-    "description": "Completed synthetic switch from KAKA shows 1598 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $541 NZD).",
+    "description": "Completed synthetic switch from ZTR1 shows 1598 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $541 NZD).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 1598,
@@ -765,20 +765,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1035",
-    "icp": "9990377165SG137",
+    "icp": "9990377165Z4137",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T11:21:00+13:00",
-    "summary": "Switch read dispute: KAKA rejected RR via AC (1203 kWh variance)",
-    "description": "Completed synthetic switch from KAKA shows 1203 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $604 NZD).",
+    "summary": "Switch read dispute: ZTR1 rejected RR via AC (1203 kWh variance)",
+    "description": "Completed synthetic switch from ZTR1 shows 1203 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $604 NZD).",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "RR_SENT",
       "switchReadVarianceKwh": 1203,
@@ -787,20 +787,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1036",
-    "icp": "9990385084WL9A9",
+    "icp": "9990385084Z19A9",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-17T18:40:00+13:00",
     "summary": "Post-switch opening read variance of 813 kWh requires RR submission",
-    "description": "Completed synthetic switch from PUKE shows 813 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $195 NZD).",
+    "description": "Completed synthetic switch from ZTR3 shows 813 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $195 NZD).",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "PUKE",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 813,
@@ -809,20 +809,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1037",
-    "icp": "9990393003WL59D",
+    "icp": "9990393003Z159D",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:13:00+13:00",
     "summary": "Post-switch opening read variance of 868 kWh requires RR submission",
-    "description": "Completed synthetic switch from TAKA shows 868 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $238 NZD).",
+    "description": "Completed synthetic switch from ZTR4 shows 868 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $238 NZD).",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "TAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 868,
@@ -831,20 +831,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1038",
-    "icp": "9990400922CS0CF",
+    "icp": "9990400922Z20CF",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T04:04:00+13:00",
-    "summary": "Switch read dispute: WEKA rejected RR via AC (303 kWh variance)",
-    "description": "Completed synthetic switch from WEKA shows 303 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $318 NZD).",
+    "summary": "Switch read dispute: ZTR2 rejected RR via AC (303 kWh variance)",
+    "description": "Completed synthetic switch from ZTR2 shows 303 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $318 NZD).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "WEKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR2",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "RR_SENT",
       "switchReadVarianceKwh": 303,
@@ -853,20 +853,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1039",
-    "icp": "9990408841WLAD3",
+    "icp": "9990408841Z1AD3",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:00:00+13:00",
     "summary": "Post-switch opening read variance of 883 kWh requires RR submission",
-    "description": "Completed synthetic switch from TAKA shows 883 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $262 NZD).",
+    "description": "Completed synthetic switch from ZTR4 shows 883 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $262 NZD).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "TAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 883,
@@ -875,20 +875,20 @@
       "externalWaitReason": null
     },
     "id": "SD-1040",
-    "icp": "9990416760WL10F",
+    "icp": "9990416760Z110F",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T03:30:00+13:00",
     "summary": "Post-switch opening read variance of 477 kWh requires RR submission",
-    "description": "Completed synthetic switch from PUKE shows 477 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $458 NZD).",
+    "description": "Completed synthetic switch from ZTR3 shows 477 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $458 NZD).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "PUKE",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR3",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 477,
@@ -897,75 +897,75 @@
       "externalWaitReason": null
     },
     "id": "SD-1041",
-    "icp": "9990424679WL49F",
+    "icp": "9990424679Z149F",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T02:23:00+13:00",
-    "summary": "Switch read dispute: KAKA rejected RR via AC (528 kWh variance)",
-    "description": "Completed synthetic switch from KAKA shows 528 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $220 NZD).",
+    "summary": "Switch read dispute: ZTR1 rejected RR via AC (528 kWh variance)",
+    "description": "Completed synthetic switch from ZTR1 shows 528 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $220 NZD).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "RR_SENT",
       "switchReadVarianceKwh": 528,
       "rrStatus": "REJECTED_AC",
       "invoiceAmountNzd": 220,
-      "externalWaitReason": "Awaiting KAKA AC response on submitted RR file"
+      "externalWaitReason": "Awaiting ZTR1 AC response on submitted RR file"
     },
     "id": "SD-1042",
-    "icp": "9990432598WL374",
+    "icp": "9990432598Z1374",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T02:42:00+13:00",
     "summary": "Post-switch opening read variance of 390 kWh requires RR submission",
-    "description": "Completed synthetic switch from KAKA shows 390 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $321 NZD).",
+    "description": "Completed synthetic switch from ZTR1 shows 390 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $321 NZD).",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
-    "losingTraderCode": "KAKA",
-    "mepCode": "SMRT",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP2",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 390,
       "rrStatus": "PENDING_AC",
       "invoiceAmountNzd": 321,
-      "externalWaitReason": "Awaiting KAKA AC response on submitted RR file"
+      "externalWaitReason": "Awaiting ZTR1 AC response on submitted RR file"
     },
     "id": "SD-1043",
-    "icp": "9990440517WL9F5",
+    "icp": "9990440517Z19F5",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T10:21:00+13:00",
     "summary": "Post-switch opening read variance of 767 kWh requires RR submission",
-    "description": "Completed synthetic switch from TAKA shows 767 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $289 NZD).",
+    "description": "Completed synthetic switch from ZTR4 shows 767 kWh discrepancy between CS closing read and verified opening MEP/photo read (invoice $289 NZD).",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
-    "losingTraderCode": "TAKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP3",
     "signals": {
       "switchStage": "CS_COMPLETED",
       "switchReadVarianceKwh": 767,
       "rrStatus": "NONE",
       "invoiceAmountNzd": 289,
-      "externalWaitReason": "Awaiting TAKA AC response on submitted RR file"
+      "externalWaitReason": "Awaiting ZTR4 AC response on submitted RR file"
     },
     "id": "SD-1044",
-    "icp": "9990448436WLD64",
+    "icp": "9990448436Z1D64",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T10:15:00+13:00",
@@ -976,7 +976,7 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "registerRolloverDetected": true,
       "multiplierMismatch": false,
@@ -986,9 +986,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1045",
-    "icp": "9990456355WL8D7",
+    "icp": "9990456355Z18D7",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:20:00+13:00",
@@ -999,7 +999,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1009,9 +1009,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1046",
-    "icp": "9990464274CS69F",
+    "icp": "9990464274Z269F",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T11:10:00+13:00",
@@ -1022,7 +1022,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1032,9 +1032,9 @@
       "affectedIcpCount": 8
     },
     "id": "SD-1047",
-    "icp": "9990472193WLAF8",
+    "icp": "9990472193Z1AF8",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T13:25:00+13:00",
@@ -1045,7 +1045,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1055,9 +1055,9 @@
       "affectedIcpCount": 4
     },
     "id": "SD-1048",
-    "icp": "9990480112WLDB5",
+    "icp": "9990480112Z1DB5",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T05:55:00+13:00",
@@ -1068,7 +1068,7 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "registerRolloverDetected": true,
       "multiplierMismatch": false,
@@ -1078,9 +1078,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1049",
-    "icp": "9990488031WL0CC",
+    "icp": "9990488031Z10CC",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T08:00:00+13:00",
@@ -1091,7 +1091,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1101,9 +1101,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1050",
-    "icp": "9990495950WL12C",
+    "icp": "9990495950Z112C",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T08:00:00+13:00",
@@ -1114,7 +1114,7 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "registerRolloverDetected": true,
       "multiplierMismatch": false,
@@ -1124,9 +1124,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1051",
-    "icp": "9990503869SG2FF",
+    "icp": "9990503869Z42FF",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T10:35:00+13:00",
@@ -1137,7 +1137,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1147,9 +1147,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1052",
-    "icp": "9990511788WLB19",
+    "icp": "9990511788Z1B19",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T10:43:00+13:00",
@@ -1160,7 +1160,7 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "registerRolloverDetected": true,
       "multiplierMismatch": false,
@@ -1170,9 +1170,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1053",
-    "icp": "9990519707WL194",
+    "icp": "9990519707Z1194",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T13:03:00+13:00",
@@ -1183,7 +1183,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1193,9 +1193,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1054",
-    "icp": "9990527626WL929",
+    "icp": "9990527626Z1929",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T12:09:00+13:00",
@@ -1206,7 +1206,7 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "registerRolloverDetected": true,
       "multiplierMismatch": false,
@@ -1216,9 +1216,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1055",
-    "icp": "9990535545WLAF1",
+    "icp": "9990535545Z1AF1",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T12:54:00+13:00",
@@ -1229,7 +1229,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1239,9 +1239,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1056",
-    "icp": "9990543464SG8D4",
+    "icp": "9990543464Z48D4",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T13:05:00+13:00",
@@ -1252,7 +1252,7 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "registerRolloverDetected": true,
       "multiplierMismatch": false,
@@ -1262,9 +1262,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1057",
-    "icp": "9990551383SGB10",
+    "icp": "9990551383Z4B10",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T12:19:00+13:00",
@@ -1275,7 +1275,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "registerRolloverDetected": false,
       "multiplierMismatch": true,
@@ -1285,9 +1285,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1058",
-    "icp": "9990559302PD530",
+    "icp": "9990559302Z3530",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T07:40:00+13:00",
@@ -1298,16 +1298,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": true,
       "invoiceAmountNzd": 252
     },
     "id": "SD-1059",
-    "icp": "9990567221WLD76",
+    "icp": "9990567221Z1D76",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T13:05:00+13:00",
@@ -1318,16 +1318,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": true,
       "invoiceAmountNzd": 449
     },
     "id": "SD-1060",
-    "icp": "9990575140PD0F4",
+    "icp": "9990575140Z30F4",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T10:22:00+13:00",
@@ -1338,16 +1338,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": true,
       "invoiceAmountNzd": 553
     },
     "id": "SD-1061",
-    "icp": "9990583059CS8F9",
+    "icp": "9990583059Z28F9",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T10:18:00+13:00",
@@ -1358,16 +1358,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": true,
       "invoiceAmountNzd": 445
     },
     "id": "SD-1062",
-    "icp": "9990590978WLE41",
+    "icp": "9990590978Z1E41",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-17T18:20:00+13:00",
@@ -1378,16 +1378,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": false,
       "invoiceAmountNzd": 532
     },
     "id": "SD-1063",
-    "icp": "9990598897WL404",
+    "icp": "9990598897Z1404",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T05:05:00+13:00",
@@ -1398,16 +1398,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": false,
       "invoiceAmountNzd": 359
     },
     "id": "SD-1064",
-    "icp": "9990606816PD272",
+    "icp": "9990606816Z3272",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T10:32:00+13:00",
@@ -1418,16 +1418,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": false,
       "invoiceAmountNzd": 571
     },
     "id": "SD-1065",
-    "icp": "9990614735WLFBB",
+    "icp": "9990614735Z1FBB",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T05:16:00+13:00",
@@ -1438,16 +1438,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": false,
       "invoiceAmountNzd": 425
     },
     "id": "SD-1066",
-    "icp": "9990622654WLDD2",
+    "icp": "9990622654Z1DD2",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:47:00+13:00",
@@ -1458,16 +1458,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": false,
       "invoiceAmountNzd": 478
     },
     "id": "SD-1067",
-    "icp": "9990630573PD4B5",
+    "icp": "9990630573Z34B5",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T10:30:00+13:00",
@@ -1478,336 +1478,336 @@
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "duplicateBillingPeriod": true,
       "directDebitDueWithin24h": false,
       "invoiceAmountNzd": 309
     },
     "id": "SD-1068",
-    "icp": "9990638492WLDED",
+    "icp": "9990638492Z1DED",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T05:40:00+13:00",
-    "summary": "Missing AMI interval reads for 18 days — MEP MTRN (INTERMITTENT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 18 consecutive days; fictional MEP MTRN diagnostics report INTERMITTENT.",
+    "summary": "Missing AMI interval reads for 18 days — MEP ZMP1 (INTERMITTENT)",
+    "description": "Zero validated MEP/MDM interval read files received for 18 consecutive days; fictional MEP ZMP1 diagnostics report INTERMITTENT.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "missingReadDays": 18,
       "mepCommsStatus": "INTERMITTENT",
       "externalWaitReason": null
     },
     "id": "SD-1069",
-    "icp": "9990646411CS50E",
+    "icp": "9990646411Z250E",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T08:00:00+13:00",
-    "summary": "Missing AMI interval reads for 23 days — MEP SMRT (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 23 consecutive days; fictional MEP SMRT diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 23 days — MEP ZMP2 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 23 consecutive days; fictional MEP ZMP2 diagnostics report NO_SIGNAL.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 23,
       "mepCommsStatus": "NO_SIGNAL",
       "externalWaitReason": null
     },
     "id": "SD-1070",
-    "icp": "9990654330WLE9C",
+    "icp": "9990654330Z1E9C",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T08:00:00+13:00",
-    "summary": "Missing AMI interval reads for 23 days — MEP SMRT (INTERMITTENT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 23 consecutive days; fictional MEP SMRT diagnostics report INTERMITTENT.",
+    "summary": "Missing AMI interval reads for 23 days — MEP ZMP2 (INTERMITTENT)",
+    "description": "Zero validated MEP/MDM interval read files received for 23 consecutive days; fictional MEP ZMP2 diagnostics report INTERMITTENT.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 23,
       "mepCommsStatus": "INTERMITTENT",
       "externalWaitReason": null
     },
     "id": "SD-1071",
-    "icp": "9990662249WLF13",
+    "icp": "9990662249Z1F13",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T12:18:00+13:00",
-    "summary": "Missing AMI interval reads for 26 days — MEP MTRN (INTERMITTENT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 26 consecutive days; fictional MEP MTRN diagnostics report INTERMITTENT.",
+    "summary": "Missing AMI interval reads for 26 days — MEP ZMP1 (INTERMITTENT)",
+    "description": "Zero validated MEP/MDM interval read files received for 26 consecutive days; fictional MEP ZMP1 diagnostics report INTERMITTENT.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "missingReadDays": 26,
       "mepCommsStatus": "INTERMITTENT",
       "externalWaitReason": null
     },
     "id": "SD-1072",
-    "icp": "9990670168PDE99",
+    "icp": "9990670168Z3E99",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T12:32:00+13:00",
-    "summary": "Missing AMI interval reads for 17 days — MEP SMRT (MODEM_FAULT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 17 consecutive days; fictional MEP SMRT diagnostics report MODEM_FAULT.",
+    "summary": "Missing AMI interval reads for 17 days — MEP ZMP2 (MODEM_FAULT)",
+    "description": "Zero validated MEP/MDM interval read files received for 17 consecutive days; fictional MEP ZMP2 diagnostics report MODEM_FAULT.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 17,
       "mepCommsStatus": "MODEM_FAULT",
       "externalWaitReason": null
     },
     "id": "SD-1073",
-    "icp": "9990678087WL229",
+    "icp": "9990678087Z1229",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T12:38:00+13:00",
-    "summary": "Missing AMI interval reads for 25 days — MEP MTRN (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 25 consecutive days; fictional MEP MTRN diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 25 days — MEP ZMP1 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 25 consecutive days; fictional MEP ZMP1 diagnostics report NO_SIGNAL.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "missingReadDays": 25,
       "mepCommsStatus": "NO_SIGNAL",
       "externalWaitReason": null
     },
     "id": "SD-1074",
-    "icp": "9990686006PDF5C",
+    "icp": "9990686006Z3F5C",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-17T18:10:00+13:00",
-    "summary": "Missing AMI interval reads for 9 days — MEP KMET (MODEM_FAULT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 9 consecutive days; fictional MEP KMET diagnostics report MODEM_FAULT.",
+    "summary": "Missing AMI interval reads for 9 days — MEP ZMP3 (MODEM_FAULT)",
+    "description": "Zero validated MEP/MDM interval read files received for 9 consecutive days; fictional MEP ZMP3 diagnostics report MODEM_FAULT.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "missingReadDays": 9,
       "mepCommsStatus": "MODEM_FAULT",
       "externalWaitReason": null
     },
     "id": "SD-1075",
-    "icp": "9990693925WLB8C",
+    "icp": "9990693925Z1B8C",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T09:12:00+13:00",
-    "summary": "Missing AMI interval reads for 12 days — MEP KMET (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 12 consecutive days; fictional MEP KMET diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 12 days — MEP ZMP3 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 12 consecutive days; fictional MEP ZMP3 diagnostics report NO_SIGNAL.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "missingReadDays": 12,
       "mepCommsStatus": "NO_SIGNAL",
       "externalWaitReason": null
     },
     "id": "SD-1076",
-    "icp": "9990701844SGB80",
+    "icp": "9990701844Z4B80",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T03:22:00+13:00",
-    "summary": "Missing AMI interval reads for 12 days — MEP MTRN (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 12 consecutive days; fictional MEP MTRN diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 12 days — MEP ZMP1 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 12 consecutive days; fictional MEP ZMP1 diagnostics report NO_SIGNAL.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "missingReadDays": 12,
       "mepCommsStatus": "NO_SIGNAL",
       "externalWaitReason": null
     },
     "id": "SD-1077",
-    "icp": "9990709763PDFAE",
+    "icp": "9990709763Z3FAE",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T10:41:00+13:00",
-    "summary": "Missing AMI interval reads for 7 days — MEP SMRT (MODEM_FAULT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 7 consecutive days; fictional MEP SMRT diagnostics report MODEM_FAULT.",
+    "summary": "Missing AMI interval reads for 7 days — MEP ZMP2 (MODEM_FAULT)",
+    "description": "Zero validated MEP/MDM interval read files received for 7 consecutive days; fictional MEP ZMP2 diagnostics report MODEM_FAULT.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 7,
       "mepCommsStatus": "MODEM_FAULT",
       "externalWaitReason": null
     },
     "id": "SD-1078",
-    "icp": "9990717682WLB57",
+    "icp": "9990717682Z1B57",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T01:51:00+13:00",
-    "summary": "Missing AMI interval reads for 9 days — MEP KMET (INTERMITTENT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 9 consecutive days; fictional MEP KMET diagnostics report INTERMITTENT.",
+    "summary": "Missing AMI interval reads for 9 days — MEP ZMP3 (INTERMITTENT)",
+    "description": "Zero validated MEP/MDM interval read files received for 9 consecutive days; fictional MEP ZMP3 diagnostics report INTERMITTENT.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "missingReadDays": 9,
       "mepCommsStatus": "INTERMITTENT",
-      "externalWaitReason": "MEP KMET field technician comms check scheduled"
+      "externalWaitReason": "MEP ZMP3 field technician comms check scheduled"
     },
     "id": "SD-1079",
-    "icp": "9990725601CS704",
+    "icp": "9990725601Z2704",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T11:28:00+13:00",
-    "summary": "Missing AMI interval reads for 8 days — MEP SMRT (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 8 consecutive days; fictional MEP SMRT diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 8 days — MEP ZMP2 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 8 consecutive days; fictional MEP ZMP2 diagnostics report NO_SIGNAL.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 8,
       "mepCommsStatus": "NO_SIGNAL",
-      "externalWaitReason": "MEP SMRT field technician comms check scheduled"
+      "externalWaitReason": "MEP ZMP2 field technician comms check scheduled"
     },
     "id": "SD-1080",
-    "icp": "9990733520WLF3E",
+    "icp": "9990733520Z1F3E",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T08:01:00+13:00",
-    "summary": "Missing AMI interval reads for 8 days — MEP KMET (INTERMITTENT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 8 consecutive days; fictional MEP KMET diagnostics report INTERMITTENT.",
+    "summary": "Missing AMI interval reads for 8 days — MEP ZMP3 (INTERMITTENT)",
+    "description": "Zero validated MEP/MDM interval read files received for 8 consecutive days; fictional MEP ZMP3 diagnostics report INTERMITTENT.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "missingReadDays": 8,
       "mepCommsStatus": "INTERMITTENT",
-      "externalWaitReason": "MEP KMET field technician comms check scheduled"
+      "externalWaitReason": "MEP ZMP3 field technician comms check scheduled"
     },
     "id": "SD-1081",
-    "icp": "9990741439PDA32",
+    "icp": "9990741439Z3A32",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T08:49:00+13:00",
-    "summary": "Missing AMI interval reads for 13 days — MEP SMRT (MODEM_FAULT)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 13 consecutive days; fictional MEP SMRT diagnostics report MODEM_FAULT.",
+    "summary": "Missing AMI interval reads for 13 days — MEP ZMP2 (MODEM_FAULT)",
+    "description": "Zero validated MEP/MDM interval read files received for 13 consecutive days; fictional MEP ZMP2 diagnostics report MODEM_FAULT.",
     "customerSegment": "Small Business",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 13,
       "mepCommsStatus": "MODEM_FAULT",
-      "externalWaitReason": "MEP SMRT field technician comms check scheduled"
+      "externalWaitReason": "MEP ZMP2 field technician comms check scheduled"
     },
     "id": "SD-1082",
-    "icp": "9990749358CSDF9",
+    "icp": "9990749358Z2DF9",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T10:16:00+13:00",
-    "summary": "Missing AMI interval reads for 8 days — MEP SMRT (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 8 consecutive days; fictional MEP SMRT diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 8 days — MEP ZMP2 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 8 consecutive days; fictional MEP ZMP2 diagnostics report NO_SIGNAL.",
     "customerSegment": "Residential",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 8,
       "mepCommsStatus": "NO_SIGNAL",
-      "externalWaitReason": "MEP SMRT field technician comms check scheduled"
+      "externalWaitReason": "MEP ZMP2 field technician comms check scheduled"
     },
     "id": "SD-1083",
-    "icp": "9990757277SGFC6",
+    "icp": "9990757277Z4FC6",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-17T23:08:00+13:00",
-    "summary": "Missing AMI interval reads for 7 days — MEP SMRT (NO_SIGNAL)",
-    "description": "Zero validated EIEP1 interval read files received in MDM for 7 consecutive days; fictional MEP SMRT diagnostics report NO_SIGNAL.",
+    "summary": "Missing AMI interval reads for 7 days — MEP ZMP2 (NO_SIGNAL)",
+    "description": "Zero validated MEP/MDM interval read files received for 7 consecutive days; fictional MEP ZMP2 diagnostics report NO_SIGNAL.",
     "customerSegment": "Commercial",
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_NHH",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "missingReadDays": 7,
       "mepCommsStatus": "NO_SIGNAL",
       "externalWaitReason": null
     },
     "id": "SD-1084",
-    "icp": "9990765196WL37F",
+    "icp": "9990765196Z137F",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:53:00+13:00",
@@ -1818,15 +1818,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "consecutiveEstimatedBills": 7,
       "meterAccessIssue": true
     },
     "id": "SD-1085",
-    "icp": "9990773115WL6DC",
+    "icp": "9990773115Z16DC",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T00:27:00+13:00",
@@ -1837,15 +1837,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "consecutiveEstimatedBills": 8,
       "meterAccessIssue": true
     },
     "id": "SD-1086",
-    "icp": "9990781034SGD4C",
+    "icp": "9990781034Z4D4C",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-16T02:30:00+13:00",
@@ -1856,15 +1856,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "consecutiveEstimatedBills": 3,
       "meterAccessIssue": true
     },
     "id": "SD-1087",
-    "icp": "9990788953WL05B",
+    "icp": "9990788953Z105B",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:33:00+13:00",
@@ -1875,15 +1875,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "consecutiveEstimatedBills": 5,
       "meterAccessIssue": true
     },
     "id": "SD-1088",
-    "icp": "9990796872CSEA6",
+    "icp": "9990796872Z2EA6",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T06:12:00+13:00",
@@ -1894,15 +1894,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "consecutiveEstimatedBills": 4,
       "meterAccessIssue": true
     },
     "id": "SD-1089",
-    "icp": "9990804791PD8BD",
+    "icp": "9990804791Z38BD",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-16T22:29:00+13:00",
@@ -1913,15 +1913,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "consecutiveEstimatedBills": 5,
       "meterAccessIssue": true
     },
     "id": "SD-1090",
-    "icp": "9990812710WL479",
+    "icp": "9990812710Z1479",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-17T06:52:00+13:00",
@@ -1932,15 +1932,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "consecutiveEstimatedBills": 3,
       "meterAccessIssue": true
     },
     "id": "SD-1091",
-    "icp": "9990820629WL668",
+    "icp": "9990820629Z1668",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T05:38:00+13:00",
@@ -1951,15 +1951,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "consecutiveEstimatedBills": 4,
       "meterAccessIssue": true
     },
     "id": "SD-1092",
-    "icp": "9990828548PDC76",
+    "icp": "9990828548Z3C76",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-17T11:16:00+13:00",
@@ -1970,15 +1970,15 @@
     "disconnectionRisk": false,
     "meterType": "NHH_LEGACY",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "consecutiveEstimatedBills": 3,
       "meterAccessIssue": true
     },
     "id": "SD-1093",
-    "icp": "9990836467WL6E9",
+    "icp": "9990836467Z16E9",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-17T13:20:00+13:00",
@@ -1989,16 +1989,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1094",
-    "icp": "9990844386WL52A",
+    "icp": "9990844386Z152A",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-17T19:20:00+13:00",
@@ -2009,16 +2009,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1095",
-    "icp": "9990852305PD7B5",
+    "icp": "9990852305Z37B5",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T11:32:00+13:00",
@@ -2029,16 +2029,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1096",
-    "icp": "9990860224WL891",
+    "icp": "9990860224Z1891",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:51:00+13:00",
@@ -2049,16 +2049,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1097",
-    "icp": "9990868143WL0C9",
+    "icp": "9990868143Z10C9",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T05:51:00+13:00",
@@ -2069,16 +2069,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1098",
-    "icp": "9990876062PDF28",
+    "icp": "9990876062Z3F28",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T09:26:00+13:00",
@@ -2089,16 +2089,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1099",
-    "icp": "9990883981WL37C",
+    "icp": "9990883981Z137C",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T02:59:00+13:00",
@@ -2109,16 +2109,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1100",
-    "icp": "9990891900SG4A1",
+    "icp": "9990891900Z44A1",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T10:06:00+13:00",
@@ -2129,16 +2129,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "hasDistributedGenSolar": true,
       "exportRegisterPresent": true,
       "exportTariffMapped": false
     },
     "id": "SD-1101",
-    "icp": "9990899819WL461",
+    "icp": "9990899819Z1461",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:00:00+13:00",
@@ -2149,7 +2149,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "paymentStatus": "PENDING",
       "dunningNoticeActive": false,
@@ -2157,9 +2157,9 @@
       "affectedIcpCount": 18
     },
     "id": "SD-1102",
-    "icp": "9990907738PDBE9",
+    "icp": "9990907738Z3BE9",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T11:37:00+13:00",
@@ -2170,7 +2170,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "paymentStatus": "DISHONOURED",
       "dunningNoticeActive": false,
@@ -2178,9 +2178,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1103",
-    "icp": "9990915657WL3E1",
+    "icp": "9990915657Z13E1",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:15:00+13:00",
@@ -2191,7 +2191,7 @@
     "disconnectionRisk": true,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "paymentStatus": "ALLOCATION_FAILED",
       "dunningNoticeActive": true,
@@ -2199,9 +2199,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1104",
-    "icp": "9990923576WL466",
+    "icp": "9990923576Z1466",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T06:10:00+13:00",
@@ -2212,7 +2212,7 @@
     "disconnectionRisk": true,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "paymentStatus": "DISHONOURED",
       "dunningNoticeActive": true,
@@ -2220,9 +2220,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1105",
-    "icp": "9990931495WLF27",
+    "icp": "9990931495Z1F27",
     "region": "Bay of Plenty",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T08:56:00+13:00",
@@ -2233,7 +2233,7 @@
     "disconnectionRisk": true,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "paymentStatus": "ALLOCATION_FAILED",
       "dunningNoticeActive": true,
@@ -2241,9 +2241,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1106",
-    "icp": "9990939414WLF51",
+    "icp": "9990939414Z1F51",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T04:02:00+13:00",
@@ -2254,7 +2254,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "paymentStatus": "DISHONOURED",
       "dunningNoticeActive": false,
@@ -2262,9 +2262,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1107",
-    "icp": "9990947333PD353",
+    "icp": "9990947333Z3353",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T08:27:00+13:00",
@@ -2275,7 +2275,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "KMET",
+    "mepCode": "ZMP3",
     "signals": {
       "paymentStatus": "ALLOCATION_FAILED",
       "dunningNoticeActive": false,
@@ -2283,9 +2283,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1108",
-    "icp": "9990955252CS2A1",
+    "icp": "9990955252Z22A1",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T03:55:00+13:00",
@@ -2296,7 +2296,7 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "paymentStatus": "DISHONOURED",
       "dunningNoticeActive": false,
@@ -2304,9 +2304,9 @@
       "affectedIcpCount": 1
     },
     "id": "SD-1109",
-    "icp": "9990963171WLDFA",
+    "icp": "9990963171Z1DFA",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:25:00+13:00",
@@ -2317,15 +2317,15 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "portalErrorCode": "SSO_503_GATEWAY",
       "widespreadOutageAlert": true
     },
     "id": "SD-1110",
-    "icp": "9990971090CS2FD",
+    "icp": "9990971090Z22FD",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T04:17:00+13:00",
@@ -2335,16 +2335,16 @@
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "TAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP1",
     "signals": {
       "portalErrorCode": "AUTH_401_ICP_UNLINKED",
       "widespreadOutageAlert": false
     },
     "id": "SD-1111",
-    "icp": "9990979009CS925",
+    "icp": "9990979009Z2925",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T05:36:00+13:00",
@@ -2354,16 +2354,16 @@
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "TAKA",
-    "mepCode": "KMET",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP3",
     "signals": {
       "portalErrorCode": "AUTH_401_ICP_UNLINKED",
       "widespreadOutageAlert": false
     },
     "id": "SD-1112",
-    "icp": "9990986928CSBE3",
+    "icp": "9990986928Z2BE3",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-17T21:32:00+13:00",
@@ -2373,16 +2373,16 @@
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "KAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR1",
+    "mepCode": "ZMP1",
     "signals": {
       "portalErrorCode": "AUTH_401_ICP_UNLINKED",
       "widespreadOutageAlert": false
     },
     "id": "SD-1113",
-    "icp": "9990994847WL71F",
+    "icp": "9990994847Z171F",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:10:00+13:00",
@@ -2393,15 +2393,15 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "portalErrorCode": "MFA_LOCKOUT",
       "widespreadOutageAlert": false
     },
     "id": "SD-1114",
-    "icp": "9991002766PDA83",
+    "icp": "9991002766Z3A83",
     "region": "Canterbury",
-    "distributorCode": "CHDN"
+    "distributorCode": "ZDN3"
   },
   {
     "createdAt": "2026-03-18T03:27:00+13:00",
@@ -2412,15 +2412,15 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "portalErrorCode": "TOKEN_EXPIRED",
       "widespreadOutageAlert": false
     },
     "id": "SD-1115",
-    "icp": "9991010685WL4B5",
+    "icp": "9991010685Z14B5",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-16T15:08:00+13:00",
@@ -2431,15 +2431,15 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "portalErrorCode": "MFA_LOCKOUT",
       "widespreadOutageAlert": false
     },
     "id": "SD-1116",
-    "icp": "9991018604CSBF9",
+    "icp": "9991018604Z2BF9",
     "region": "Wellington",
-    "distributorCode": "WGDN"
+    "distributorCode": "ZDN2"
   },
   {
     "createdAt": "2026-03-18T08:50:00+13:00",
@@ -2450,16 +2450,16 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {
       "invoiceVariancePct": 42,
       "invoiceAmountNzd": 318,
       "mepCommsStatus": "HEALTHY"
     },
     "id": "SD-1117",
-    "icp": "9991026523WLFFA",
+    "icp": "9991026523Z1FFA",
     "region": "Waikato",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   },
   {
     "createdAt": "2026-03-18T11:00:00+13:00",
@@ -2469,17 +2469,17 @@
     "medicallyDependentCustomer": false,
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
-    "losingTraderCode": "TAKA",
-    "mepCode": "MTRN",
+    "losingTraderCode": "ZTR4",
+    "mepCode": "ZMP1",
     "signals": {
       "switchStage": "NT_SENT",
       "switchAgeBusinessDays": 1,
       "sftpBatchStatus": "OK"
     },
     "id": "SD-1118",
-    "icp": "9991034442SG912",
+    "icp": "9991034442Z4912",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T06:30:00+13:00",
@@ -2490,15 +2490,15 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "MTRN",
+    "mepCode": "ZMP1",
     "signals": {
       "missingReadDays": 2,
       "mepCommsStatus": "HEALTHY"
     },
     "id": "SD-1119",
-    "icp": "9991042361SG43C",
+    "icp": "9991042361Z443C",
     "region": "Otago",
-    "distributorCode": "OTDN"
+    "distributorCode": "ZDN4"
   },
   {
     "createdAt": "2026-03-18T04:15:00+13:00",
@@ -2509,11 +2509,11 @@
     "disconnectionRisk": false,
     "meterType": "AMI_HHR",
     "losingTraderCode": null,
-    "mepCode": "SMRT",
+    "mepCode": "ZMP2",
     "signals": {},
     "id": "SD-1120",
-    "icp": "9991050280WL5B1",
+    "icp": "9991050280Z15B1",
     "region": "Auckland",
-    "distributorCode": "AKDN"
+    "distributorCode": "ZDN1"
   }
 ]

@@ -12,7 +12,7 @@ import type { SupportTicket } from '../src/engine';
 
 const tickets = ticketsData as SupportTicket[];
 
-// Guard list of real NZ electricity retailers, distributors, and MEPs that must NEVER appear
+// Guard list of real NZ electricity retailers, distributors, MEPs, and real Registry codes that must NEVER appear
 const FORBIDDEN_REAL_ENTITIES = [
   /\bgenesis\b/i,
   /\bmercury\b/i,
@@ -30,7 +30,14 @@ const FORBIDDEN_REAL_ENTITIES = [
   /\borion\b/i,
   /\bunison\b/i,
   /\bintellihub\b/i,
-  /\bbluecurrent\b/i
+  /\bbluecurrent\b/i,
+  /\bSMRT\b/,
+  /\bMTRN\b/,
+  /\bSMCO\b/,
+  /\bMERI\b/,
+  /\bGENE\b/,
+  /\bCTCT\b/,
+  /\bMEEN\b/
 ];
 
 describe('Synthetic 120-ticket dataset integrity & transparency guards', () => {
@@ -43,7 +50,7 @@ describe('Synthetic 120-ticket dataset integrity & transparency guards', () => {
 
     for (const ticket of tickets) {
       expect(ticket.id).toMatch(/^SD-\d{4}$/);
-      expect(ticket.icp).toMatch(/^999\d{7}(WL|CS|PD|SG)[0-9A-F]{3}$/);
+      expect(ticket.icp).toMatch(/^999\d{7}(Z1|Z2|Z3|Z4)[0-9A-F]{3}$/);
     }
   });
 

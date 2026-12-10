@@ -65,7 +65,7 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
   const syntheticTicket: SupportTicket = useMemo(
     () => ({
       id: 'SD-SIM-001',
-      icp: '9990099999WL7C1',
+      icp: '9990099999Z27C1',
       createdAt: '2026-03-18T11:00:00+13:00',
       summary: 'Interactive rule-engine test ticket (synthetic)',
       description: 'Live deterministic evaluation from user-selected telemetry signals.',
@@ -74,9 +74,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
       medicallyDependentCustomer: state.medicallyDependentCustomer,
       disconnectionRisk: state.disconnectionRisk,
       meterType: state.meterType,
-      losingTraderCode: 'WEKA',
-      mepCode: 'MTRN',
-      distributorCode: 'WGDN',
+      losingTraderCode: 'ZTR2',
+      mepCode: 'ZMP1',
+      distributorCode: 'ZDN2',
       signals: {
         switchStage: state.switchStage,
         switchAgeBusinessDays: state.switchAgeBusinessDays,
@@ -113,7 +113,7 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
       setState({
         ...DEFAULT_SIM,
         sftpBatchStatus: 'FAILED',
-        registryAckCode: 'E041_AUTH_EXPIRED',
+        registryAckCode: 'SIM_E041_AUTH',
         affectedIcpCount: 15
       });
     } else if (preset === 'rollover') {
@@ -212,8 +212,9 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
               <div className="section-card">
                 <div className="section-heading">Registry & Telemetry Signals</div>
                 <div className="form-field">
-                  <label>SFTP Batch Status</label>
+                  <label htmlFor="sim-sftp-status">SFTP Batch Status</label>
                   <select
+                    id="sim-sftp-status"
                     className="filter-select"
                     value={state.sftpBatchStatus}
                     onChange={(e) =>
@@ -230,16 +231,17 @@ export const RuleSimulatorModal: React.FC<RuleSimulatorModalProps> = ({
                 </div>
 
                 <div className="form-field">
-                  <label>Registry ACK Code</label>
+                  <label htmlFor="sim-ack-code">Synthetic Gateway ACK Code</label>
                   <select
+                    id="sim-ack-code"
                     className="filter-select"
                     value={state.registryAckCode}
                     onChange={(e) => setState((s) => ({ ...s, registryAckCode: e.target.value }))}
                   >
-                    <option value="">None (000 Accepted)</option>
-                    <option value="E014_SCHEMA_INVALID">E014_SCHEMA_INVALID</option>
-                    <option value="E027_PARTICIPANT_LOCK">E027_PARTICIPANT_LOCK</option>
-                    <option value="E041_AUTH_EXPIRED">E041_AUTH_EXPIRED</option>
+                    <option value="">None (Accepted)</option>
+                    <option value="SIM_E014_SCHEMA">SIM_E014_SCHEMA</option>
+                    <option value="SIM_E027_LOCK">SIM_E027_LOCK</option>
+                    <option value="SIM_E041_AUTH">SIM_E041_AUTH</option>
                   </select>
                 </div>
 

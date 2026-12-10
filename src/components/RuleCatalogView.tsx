@@ -120,8 +120,8 @@ export const RuleCatalogView: React.FC<RuleCatalogViewProps> = ({
           </div>
           <div style={{ fontWeight: 700, fontSize: 14 }}>Unclassified — Manual L2 Investigation Fallback</div>
           <div style={{ fontSize: 12.5, color: '#475569' }}>
-            Guarantees zero silent guesses when structured signals fall below deterministic rule thresholds. Surfaces
-            partial near-miss signals to help the L2 analyst decide whether to inspect raw logs or add a new rule.
+            Routes tickets to manual L2 review when structured signals fall below deterministic rule thresholds,
+            surfacing near-miss clues so analysts can inspect raw logs or propose a new rule.
           </div>
           <div className="rule-condition-code">NO_PRIOR_RULE_MATCHED</div>
         </article>
