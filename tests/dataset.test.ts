@@ -1,3 +1,6 @@
+import { existsSync, readdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import ticketsData from '../src/data/tickets.json';
 import {
@@ -80,5 +83,34 @@ describe('Synthetic 120-ticket dataset integrity & transparency guards', () => {
       expect(item.triage.recommendedKbIds.length).toBeGreaterThan(0);
       expect(item.triage.escalation.handoffChecklist.length).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it('links every recommended KB ID to an existing markdown file in docs/kb/ and validates walkthrough tickets', () => {
+    const kbDir = resolve(dirname(fileURLToPath(import.meta.url)), '../docs/kb');
+    expect(existsSync(kbDir)).toBe(true);
+    const kbFiles = readdirSync(kbDir);
+
+    const results = triageQueue(tickets, DEFAULT_SNAPSHOT_CLOCK_ISO);
+    const allKbIds = new Set<string>();
+    for (const item of results) {
+      for (const kbId of item.triage.recommendedKbIds) {
+        allKbIds.add(kbId);
+      }
+    }
+
+    for (const kbId of allKbIds) {
+      expect(kbFiles.some((file) => file.startsWith(`${kbId}-`) && file.endsWith('.md'))).toBe(true);
+    }
+
+    const byId = new Map(results.map((r) => [r.ticket.id, r]));
+    expect(byId.get('SD-1001')?.triage.ruleId).toBe('RULE-001');
+    expect(byId.get('SD-1001')?.triage.priority).toBe('P1');
+    expect(byId.get('SD-1011')?.triage.ruleId).toBe('RULE-002');
+    expect(byId.get('SD-1011')?.triage.modifiersApplied.some((m) => m.id === 'MOD-MDC-01')).toBe(
+      true
+    );
+    expect(byId.get('SD-1045')?.triage.ruleId).toBe('RULE-004');
+    expect(byId.get('SD-1045')?.triage.priority).toBe('P1');
+    expect(byId.get('SD-1117')?.triage.ruleId).toBe('RULE-999');
   });
 });
