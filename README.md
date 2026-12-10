@@ -1,14 +1,15 @@
 # SwitchDesk NZ — L2 Application Support Triage Workbench
 
 [![CI](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/ci.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/ci.yml)
-[![Deploy Live Demo](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-pages.yml)
+[![Deploy GitHub Pages](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-pages.yml)
+[![Deploy Azure SWA](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-azure-swa.yml/badge.svg)](https://github.com/yuxinlumiere83157/switchdesk-nz/actions/workflows/deploy-azure-swa.yml)
 ![Engine](https://img.shields.io/badge/classification-deterministic%20rules%20(no%20LLM)-0f766e)
 ![Dataset](https://img.shields.io/badge/data-100%25%20synthetic%20(120%20tickets)-1d4ed8)
 ![License](https://img.shields.io/badge/license-MIT-slate)
 
-**Live Interactive Demo:** [https://yuxinlumiere83157.github.io/switchdesk-nz/](https://yuxinlumiere83157.github.io/switchdesk-nz/) *(static client-side app hosted free on GitHub Pages — no login or backend required)*
+**Live Interactive Demo (GitHub Pages):** [https://yuxinlumiere83157.github.io/switchdesk-nz/](https://yuxinlumiere83157.github.io/switchdesk-nz/) *(static client-side app — no login or backend required; Azure Static Web Apps free-tier workflow also included)*
 
-A deterministic **L2 Application Support & Implementation triage workbench** modeled for **Rimu Energy (Fictional)**, a simulated New Zealand electricity retailer. It classifies **120 synthetic operational tickets** (stuck ICP switches, SFTP Registry rejections, missing AMI/HHR reads, billing anomalies, solar export tariffs, payment allocation exceptions, and portal auth issues) using **100% explainable, unit-tested TypeScript rules — with zero LLM calls**.
+A deterministic **L2 Application Support & Implementation triage workbench** built as **a simplified model inspired by** New Zealand electricity retail operations for **Rimu Energy (`ZRMU`, Fictional)**. It classifies **120 synthetic operational tickets** (stuck ICP switches, SFTP gateway rejections, missing AMI/HHR reads, billing anomalies, solar export tariffs, payment allocation exceptions, and portal auth issues) using **explainable, unit-tested TypeScript rules — with zero LLM calls**.
 
 ![SwitchDesk NZ Live Workbench Demo](docs/assets/demo.gif)
 
@@ -22,39 +23,55 @@ Requires **Node.js 20+** and **npm**:
 ./run.sh
 ```
 
-`run.sh` installs dependencies if `node_modules/` is absent and launches the local Vite dev server.
+`run.sh` installs dependencies if `node_modules/` is absent and starts the local Vite dev server.
 
-Other useful commands:
+Other commands:
 
 ```bash
-npm test            # Run all 29 unit & dataset-guard tests (Vitest)
-npm run triage      # Print L2 shift-handover summary table in the terminal
-npm run build       # Strict TypeScript check + static production bundle
+npm test              # Run 29 unit & dataset-guard tests (Vitest)
+npm run test:e2e      # Run 3 Playwright end-to-end browser tests
+npm run triage        # Print L2 shift-handover summary table in the terminal
+npm run build         # Strict TypeScript check + static production bundle
 npm run generate:data # Deterministically regenerate src/data/tickets.json
+```
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    A["Synthetic Queue (120 tickets) — tickets.json"] --> C["Deterministic Rule Engine (rules.ts: Order 10-100 + RULE-999)"]
+    B["Interactive Rule Simulator (Custom Ticket Signals)"] --> C
+    C --> D["Safety Modifiers & SLA Engine (MOD-MDC-01, MOD-DISC-02, sla.ts)"]
+    E["Docs-as-Code KBs (docs/kb/KB-101..KB-106.md)"] --> F["React L2 Workbench UI (SLA Queue, Inspector, KB Modal)"]
+    D --> F
+    D --> G["Shift-Handover CLI (scripts/triage-cli.ts)"]
 ```
 
 ---
 
 ## Scope & Synthetic Data Transparency
 
-This is a **public portfolio lab** built to demonstrate practical New Zealand L2 application support, incident triage, and implementation engineering habits. To keep expectations transparent:
+This repository is a **public portfolio lab** intended for New Zealand **Application Support** and **Implementation** hiring managers. It is **a simplified model inspired by** public New Zealand Electricity Authority (`ea.govt.nz`) switching and consumer care concepts:
 
-- **100% Fictional Entities & Synthetic Data:** Rimu Energy (`RIMU`), all losing traders (`KAKA`, `WEKA`, `PUKE`, `TAKA`), MEPs (`MTRN`, `SMRT`, `KMET`), and distributors (`AKDN`, `WGDN`, `CHDN`, `OTDN`) are fictional. Every synthetic ICP uses a `999`-prefixed format (`9990042187WL3F9`) so it can never collide with a real NZ Registry ICP. An automated guard in `tests/dataset.test.ts` fails CI if any real New Zealand electricity company name appears in the dataset.
-- **No Production Claims or Vanity Metrics:** Queue counts, SLA breach counts, and the incident postmortem (`INC-2026-014`) are **simulated training fixtures**, not live operational outcomes. No claims like "reduced MTTR by X%" are made.
-- **Deterministic Snapshot Clock:** By default, SLA remaining times evaluate against a fixed snapshot clock (`2026-03-18 14:30 NZDT`) so the static GitHub Pages demo remains realistic and reproducible months after publication. Reviewers can click `+1h` / `+4h` in the header to watch tickets transition into `AT_RISK` and `BREACHED` live.
-- **Why Deterministic Rules Instead of an LLM:** In regulated utility support (NZ Electricity Authority Schedule 11.3 switching & Consumer Care Guidelines), triage decisions must be auditable, repeatable, fast, and unit-testable. Every classification shows the exact telemetry fields matched, the rule condition satisfied, and falls back honestly to `RULE-999` (manual L2 triage) rather than guessing.
+- **100% Fictional Entities & Non-Colliding Codes:** Rimu Energy (`ZRMU`), losing traders (`ZTR1`–`ZTR4`), MEPs (`ZMP1`–`ZMP3`), and distributors (`ZDN1`–`ZDN4`) are synthetic `Z`-prefixed identifiers checked against public EA participant lists to avoid overlap. Synthetic ICPs use `999` + `Z1`–`Z4` tags (`9990107919Z1816`), and simulated gateway errors use `SIM_E*` codes (`SIM_E014_SCHEMA`, `SIM_E027_LOCK`, `SIM_E041_AUTH`). An automated guard in `tests/dataset.test.ts` fails CI if real NZ retailer, distributor, MEP names, or colliding Registry codes appear in the dataset.
+- **No Production Claims or Unmeasured Metrics:** Queue counts, SLA breach counts, and the incident postmortem (`INC-2026-014`) are **simulated training fixtures**, not live operational outcomes.
+- **Simplifications vs. Workbench Design Choices:** See [Domain Notes (`docs/domain-notes.md`)](docs/domain-notes.md) for an explicit breakdown of which concepts reference public Electricity Industry Participation Code provisions (*Part 11 Schedule 11.3*, *Part 11A & Schedule 11A.1 Consumer Care Obligations*, *EIEP1/EIEP3*) and which behaviors (such as `MOD-MDC-01` P1 elevation, non-pausable P1 SLAs, and 4h/8h/24h/72h targets) are this workbench's own operational design choices.
+- **Deterministic Snapshot Clock:** SLA timers evaluate against a fixed snapshot clock (`2026-03-18 14:30 NZDT`) so the static demo remains reproducible whenever reviewed. Use `+1h` / `+4h` in the header to observe tickets crossing into `AT_RISK` and `BREACHED`.
+- **Why Deterministic Rules Instead of an LLM:** Triage decisions in this workbench rely on structured telemetry signals so each classification is repeatable, inspectable field-by-field, and covered by automated unit and E2E tests. Tickets below rule thresholds fall back to `RULE-999` (manual L2 investigation) rather than guessing.
 
 ---
 
 ## Deterministic Rule Engine Overview
 
-Rules in [`src/engine/rules.ts`](src/engine/rules.ts) execute strictly in ascending evaluation order (systemic integration faults first, routine single-user issues last), followed by cross-cutting regulatory safety modifiers in [`src/engine/classifier.ts`](src/engine/classifier.ts).
+Rules in [`src/engine/rules.ts`](src/engine/rules.ts) execute strictly in ascending `order` (systemic integration faults first, routine single-user issues last), followed by cross-cutting modifiers in [`src/engine/classifier.ts`](src/engine/classifier.ts).
 
 | Order | Rule ID | Root Cause Pattern | Default Priority | Escalation Tier | Linked KBs |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| 10 | `RULE-001` | Registry SFTP Batch Failure / Rejected Switch File (`E014`, `E027`, `E041`) | P2 (P1 if `>= 5` ICPs / auth expired) | **L3** | `KB-102`, `KB-101` |
-| 20 | `RULE-002` | ICP Switch Stuck Past Schedule 11.3 (`NT >= 3 BD`, `AN >= 10 BD`, `PD`/`OC`/`MU`) | P3 (P2 if `>= 12 BD`) | **L2** | `KB-101` |
-| 30 | `RULE-003` | Post-Switch Read Dispute (`RR`/`AC` renegotiation `>= 250 kWh`) | P3 (P2 if `>= $500` or `>= 1000 kWh`) | **L2** | `KB-103`, `KB-101` |
+| 10 | `RULE-001` | Registry SFTP Batch Failure / Synthetic Gateway Rejection (`SIM_E014_SCHEMA`, `SIM_E027_LOCK`, `SIM_E041_AUTH`) | P2 (P1 if `>= 5` ICPs or `SIM_E041_AUTH`) | **L3** | `KB-102`, `KB-101` |
+| 20 | `RULE-002` | ICP Switch Stuck Past Workbench Window (`NT >= 3 BD`, `AN >= 10 BD`, or AN codes `PD`/`OC`/`MU`) | P3 (P2 if `>= 12 BD`) | **L2** | `KB-101` |
+| 30 | `RULE-003` | Post-Switch Read Dispute (`RR`/`AC` renegotiation `>= 200 kWh`) | P3 (P2 if `>= $500` or `>= 1000 kWh`) | **L2** | `KB-103`, `KB-101` |
 | 40 | `RULE-004` | Billing Anomaly — Register Rollover or Multiplier Spike (`>= 200%`) | P2 (P1 if DD `< 24h` & `>= $1000` or multi-ICP) | **L2 / L3** | `KB-105` |
 | 50 | `RULE-005` | Billing Anomaly — Duplicate Charge / Overlapping Bill Period | P3 (P2 if DD `< 24h`) | **L2** | `KB-105` |
 | 60 | `RULE-006` | Missing AMI / HHR Interval Reads — MEP Comms Fault (`>= 5 days`) | P3 (P2 if `>= 14 days` or Commercial) | **L2** | `KB-104` |
@@ -64,16 +81,17 @@ Rules in [`src/engine/rules.ts`](src/engine/rules.ts) execute strictly in ascend
 | 100 | `RULE-010` | Customer Portal Auth (`MFA_LOCKOUT`, `AUTH_401_ICP_UNLINKED`, `SSO_503`) | P4 / P3 / P1 | **L1 / L2 / L3** | `KB-106` |
 | 999 | `RULE-999` | Unclassified Fallback — Manual L2 Investigation (surfaces near-miss clues) | P3 | **L2** | `KB-101`, `KB-105` |
 
-### Cross-Cutting Safety Modifiers
-- **`MOD-MDC-01` (Medically Dependent Customer Safety Override):** Any `medicallyDependentCustomer == true` ticket with active switching, SFTP failure, dunning, or disconnection risk is automatically upgraded to **P1 Critical**, **blocks `PAUSED_EXTERNAL` SLA pausing**, and ensures at least **L2** ownership.
+### Cross-Cutting Safety Modifiers (Workbench Policy)
+- **`MOD-MDC-01` (Medically Dependent Consumer Safety Override):** Inspired by the precautionary approach and non-payment disconnection protections in **Part 11A (Consumer Care Obligations)** of the Code. Any `medicallyDependentCustomer == true` ticket with active switching, SFTP failure, dunning, or disconnection risk is elevated to **P1 Critical**, disables `PAUSED_EXTERNAL` SLA pausing, and routes at least to **L2**.
 - **`MOD-DISC-02` (Disconnection Risk Elevation):** Any non-MDC ticket with `disconnectionRisk == true` is upgraded from P3/P4 to **P2 High**.
 
 ---
 
 ## Operational Support Documentation (`docs/`)
 
-All KB articles in `docs/kb/` are imported directly into the React workbench via Vite `?raw` imports so the repository Markdown files remain the **single source of truth**:
+All KB articles in `docs/kb/` are imported directly into the React workbench via Vite `?raw` imports so the repository Markdown files act as the single source of truth:
 
+- **Domain Model & Simplifications:** [Domain Notes — EA References, Simplifications & Design Choices](docs/domain-notes.md)
 - **Governance & SLA Policy:** [Priority, SLA & Escalation Matrix](docs/sla-escalation-matrix.md)
 - **L2 Troubleshooting Runbook:** [RB-SW-001 — Stuck ICP Switches & SFTP Rejections](docs/runbooks/icp-switch-stuck-runbook.md)
 - **Fictional Incident Postmortem:** [INC-2026-014 — Registry SFTP Outbound Switch Batch Stall](docs/postmortems/INC-2026-014-sftp-switch-batch-stall.md)
@@ -89,47 +107,24 @@ All KB articles in `docs/kb/` are imported directly into the React workbench via
 
 ## Interview Walkthrough (3-Minute Guided Tour)
 
-If you are reviewing this repository for an **Application Support** or **Implementation Specialist** role, here is the fastest way to evaluate it:
-
 1. **Inspect SLA Queue Highlighting & Evidence Trace (30s):**
-   Open the [Live Demo](https://yuxinlumiere83157.github.io/switchdesk-nz/). The queue sorts by **Most Urgent SLA first** with crimson left-stripes for `BREACHED` and amber stripes for `AT_RISK (>= 75%)`. Click **`SD-1001`** to view how `RULE-001` isolates a systemic `E041_AUTH_EXPIRED` batch failure across 17 ICPs and populates an L3 handoff checklist.
+   Open the [Live Demo](https://yuxinlumiere83157.github.io/switchdesk-nz/). The queue sorts by **Most Urgent SLA first** with crimson left-stripes for `BREACHED` and amber stripes for `AT_RISK (>= 75%)`. Click **`SD-1001`** to view how `RULE-001` isolates a synthetic `SIM_E041_AUTH` batch failure across 17 ICPs and populates an L3 handoff checklist.
 2. **Walk Through the Guided Highlights (60s):**
-   Click **`Guided Walkthrough`** in the top-right header to step through four representative L2 decisions:
+   Click **`Guided Walkthrough`** in the header to step through four representative L2 decisions:
    - `SD-1001` — Systemic P1 SFTP outage -> **L3 Integration Engineering**
-   - `SD-1011` — Medically Dependent Customer (`MOD-MDC-01`) override (`P3 -> P1`) with SLA pause blocked
+   - `SD-1011` — Medically Dependent Consumer (`MOD-MDC-01`) override (`P3 -> P1`) with SLA pause blocked
    - `SD-1045` — Register rollover bill spike with imminent Direct Debit (`>= $1,000 NZD`) -> **P1 Payment Hold**
-   - `SD-1117` — Seasonal +42% winter bill hitting `RULE-999` honest fallback instead of guessing
-3. **Test Determinism & Precedence Live (45s):**
-   Click **`Test Rule Engine`** in the header (or click `+1h` / `+4h` on the snapshot clock). Toggle the **MDC** checkbox or set `SFTP Batch Status = FAILED` alongside a stuck switch to see `RULE-001` deterministically outrank `RULE-002` with live evidence traces.
-4. **Verify Code & Shift-Handover Automation (45s):**
-   Review [`src/engine/rules.ts`](src/engine/rules.ts), [`tests/rules.test.ts`](tests/rules.test.ts), [`tests/dataset.test.ts`](tests/dataset.test.ts), and run `npm run triage` to see the exact same rule engine power a headless L2 shift-handover CLI.
+   - `SD-1117` — Seasonal +42% winter bill hitting `RULE-999` fallback for manual L2 review
+3. **Test Precedence & Modifiers Live (45s):**
+   Click **`Test Rule Engine`** in the header (or `+1h` / `+4h` on the snapshot clock). Enable the **MDC** flag or combine `SFTP Batch Status = FAILED` with a stuck `NT_SENT` switch to verify `RULE-001` outranks `RULE-002`.
+4. **Verify Automated Checks & Shift-Handover CLI (45s):**
+   Inspect [`tests/rules.test.ts`](tests/rules.test.ts), [`tests/dataset.test.ts`](tests/dataset.test.ts), [`e2e/workbench.spec.ts`](e2e/workbench.spec.ts), and run `npm run triage`.
 
 ---
 
-## Project Structure
+## Dual Free-Tier Static Deployment
 
-```text
-switchdesk-nz/
-├── .github/workflows/
-│   ├── ci.yml                     # Typecheck, Vitest, CLI triage, and build on push/PR
-│   └── deploy-pages.yml           # Automatic static deployment to GitHub Pages
-├── docs/
-│   ├── assets/demo.gif            # Recorded UI walkthrough animation
-│   ├── kb/KB-101..KB-106.md       # Knowledge Base articles (single source of truth for UI)
-│   ├── postmortems/INC-2026-014.. # Fictional blameless P1 postmortem
-│   ├── runbooks/icp-switch-..md   # L2 troubleshooting runbook with Mermaid decision flow
-│   └── sla-escalation-matrix.md   # P1–P4 SLA targets, MDC overrides, L1/L2/L3 boundaries
-├── scripts/
-│   ├── generate-tickets.ts        # Seeded PRNG generator for 120 synthetic tickets
-│   └── triage-cli.ts              # Headless L2 shift-handover CLI reporter
-├── src/
-│   ├── components/                # Inspector, KB Modal, Rule Catalog, Live Rule Simulator
-│   ├── data/                      # tickets.json (120 synthetic fixtures) + KB catalog
-│   ├── engine/                    # Pure deterministic rules, classifier, and SLA calculator
-│   └── styles/workbench.css       # Operational UI styles with SLA urgency highlighting
-├── tests/
-│   ├── dataset.test.ts            # 120-ticket coverage, KB links & zero-real-company guard
-│   ├── rules.test.ts              # Unit tests for all 10 rules, modifiers & precedence
-│   └── sla.test.ts                # Unit tests for SLA states & P1 non-pause guarantee
-└── run.sh                         # One-command local startup script
-```
+Both workflows coexist in `.github/workflows/`:
+
+- **GitHub Pages** ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)): builds with `VITE_BASE_PATH=/switchdesk-nz/` and deploys to GitHub Pages on push to `main`.
+- **Azure Static Web Apps (Free Tier)** ([`deploy-azure-swa.yml`](.github/workflows/deploy-azure-swa.yml) + [`public/staticwebapp.config.json`](public/staticwebapp.config.json)): builds with `VITE_BASE_PATH=/` for root-path hosting and deploys automatically once `AZURE_STATIC_WEB_APPS_API_TOKEN` is added to repository secrets (skips deploy gracefully until configured).
