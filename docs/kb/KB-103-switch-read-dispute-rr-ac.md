@@ -4,12 +4,12 @@
 - **Category:** ICP Switching & Billing Reconciliation
 - **Applies To:** `RULE-003`
 - **Audience:** L2 Switching & Billing Reconciliation — Rimu Energy (`ZRMU`, Fictional)
-- **Context:** A simplified model inspired by Schedule 11.3 switch event meter reading dispute provisions.
+- **Context:** A simplified model inspired by Schedule 11.3 switch event meter reading dispute provisions (clauses 6 and 6A; primary sources linked in `docs/domain-notes.md`).
 
 ---
 
 ## Symptoms
-- Switch reached `CS_COMPLETED`, but the customer's verified opening read differs from the losing trader's `CS` closing read by **>= 200 kWh** (inspired by the Schedule 11.3 threshold for disputing switch event meter readings within **4 calendar months** of switch completion notice).
+- Switch reached `CS_COMPLETED`, but the customer's verified opening read differs from the losing trader's `CS` closing read by **>= 200 kWh** (inspired by the Schedule 11.3 clause 6 threshold for disputing switch event meter readings within **4 months** of the Registry's switch completion notice; clause 6A requires the revised reading to be supported by **2 validated meter readings**).
 - An `RR` (Replacement Reading) file was transmitted (`RR_SENT`) and declined by the losing trader via an `AC` response (`REJECTED_AC`). Under Schedule 11.3, the losing trader has **5 business days** to advise non-acceptance via `AC`.
 
 ## Diagnostic Checks

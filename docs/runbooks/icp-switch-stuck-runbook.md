@@ -13,7 +13,7 @@
 Use this runbook whenever a ticket enters the L2 queue under `RULE-001` or `RULE-002`, indicating either:
 
 1. An outbound/inbound simulated Registry SFTP switch batch failed or returned a synthetic gateway rejection (`SIM_E014_SCHEMA`, `SIM_E027_LOCK`, `SIM_E041_AUTH`), **or**
-2. An ICP switch remains in `NT_SENT` for **>= 3 business days** (Schedule 11.3 `AN` turnaround is 3 business days) or `AN_RECEIVED` for **>= 10 business days** / carries an AN advice code (`PD`, `OC`, `MU`).
+2. An ICP switch remains in `NT_SENT` for **>= 3 business days** (Schedule 11.3 clause 3 response window is 3 business days) or `AN_RECEIVED` for **>= 10 business days** / carries an AN advice code (`PD`, `OC`, `MU`).
 
 ---
 
@@ -73,7 +73,7 @@ LIMIT 10;
 - **If `registry_ack_code` is `SIM_E027_LOCK`**, check whether another switch (`NT`) or withdrawal (`NW`) is already open on the Registry for that ICP.
 
 ### Step 3: Validate Switching Timeframes & Losing Trader Action
-1. Check business days elapsed (excluding NZ national public holidays). Under Schedule 11.3, `AN` is due within **3 business days**, the losing trader sets the switch event date within **10 business days** of Registry notice (at least half within 5 BD), and `CS` is due within **5 business days** after the switch event date.
+1. Check business days elapsed (excluding NZ national public holidays). Under Schedule 11.3, the losing trader must respond within **3 business days** of Registry notice (cl 3), sets the switch event date within **10 business days** of notice with at least 50% of event dates within **5 business days** in any 12-month period (cl 4), and completes the switch within **5 business days** after the switch event date (cl 5).
 2. **Stuck at `NT_SENT` (>= 3 BD):**
    - Verify our `NT` file was accepted by the Registry.
    - Email the fictional losing trader switching desk (`switching@<trader>.example.nz`) citing ICP, `NT` transfer date, and overdue `AN`.
@@ -87,13 +87,13 @@ LIMIT 10;
 
 ## 4. Withdrawal (`NW`) Guardrails
 
-Schedule 11.3 permits switch withdrawals (`NW`/`AW`) up to **2 calendar months** after the switch event date when accepted by the other trader. Common EA Registry withdrawal advisory codes (clause 18(b) of Schedule 11.3) include:
+Schedule 11.3 permits switch withdrawals (`NW`/`AW`) up to **2 months** after the switch event date (cl 17) when accepted by the other trader. EA-approved withdrawal advisory codes (published by the Authority under Schedule 11.3 cl 18; see [official list](https://www.ea.govt.nz/documents/171/Approved_switch_withdrawal_advisory_codes.pdf)) include:
 
-- `WP` (**Wrong premises**) — trader selected the wrong ICP/premises.
-- `CX` (**Customer cancellation**) — customer cancelled the switch (other than customer error).
-- `CE` (**Customer error**) — customer cancelled due to an error in the information they supplied.
+- `WP` (**Wrong premises**) — the wrong premises have been or are being switched (due to the trader's error).
+- `CX` (**Customer cancellation**) — customer cancels the switch for a reason other than customer error.
+- `CE` (**Customer error**) — customer cancels because the original switch request was an error (eg, incorrect information supplied).
 - `DF` (**Date failed**) — requested transfer date is more than 10 business days in the future.
-- `MI` (**Withdrawn on metering issue**) — gaining trader withdraws due to a metering issue.
+- `MI` (**Withdrawn on metering use**) — gaining trader requests withdrawal because of a metering issue.
 
 Always record customer verification / consent timestamp in CRM notes prior to transmitting an `NW`.
 

@@ -4,6 +4,7 @@
 - **Category:** Implementation, Tariff Configuration & Digital Portal
 - **Applies To:** `RULE-008`, `RULE-010`
 - **Audience:** L2 Implementation / Digital App Support & L1 Service Desk — Rimu Energy (`ZRMU`, Fictional)
+- **Context:** All tickets, tariffs, and error codes in this article are synthetic portfolio fixtures, not production data.
 
 ---
 
