@@ -5,7 +5,6 @@ import { DEFAULT_SNAPSHOT_CLOCK_ISO } from '../src/engine/sla';
 import type {
   CustomerSegment,
   FictionalRegion,
-  MeterType,
   SupportTicket
 } from '../src/engine/types';
 
