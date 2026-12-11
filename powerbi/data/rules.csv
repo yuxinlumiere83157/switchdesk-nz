@@ -1,0 +1,12 @@
+﻿Rule ID,Rule Name,Category
+RULE-001,Registry SFTP Batch Failure / Rejected Switch File,Registry integration
+RULE-002,ICP Switch Stuck Past Schedule 11.3 Window,ICP switching
+RULE-003,Switch Read Dispute — RR/AC Renegotiation Mismatch,ICP switching
+RULE-004,Billing Anomaly — Register Rollover or Multiplier Spike,Billing and rating
+RULE-005,Billing Anomaly — Duplicate Charge / Overlapping Bill Period,Billing and rating
+RULE-006,Missing AMI / HHR Interval Reads — MEP Comms Fault,Metering reads
+RULE-007,Stale Estimated Reads — Physical Access Issue on Legacy NHH Meter,Metering reads
+RULE-008,Solar / Distributed Generation Export Tariff Unmapped,Solar and DG tariff
+RULE-009,Direct Debit / Payment Allocation Failure,Payments reconciliation
+RULE-010,Customer Portal Auth / Post-Switch ICP Link Failure,Customer portal
+RULE-999,Unclassified (manual L2 investigation),Unclassified

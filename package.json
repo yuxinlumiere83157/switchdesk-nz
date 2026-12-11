@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "generate:data": "tsx scripts/generate-tickets.ts",
+    "export:powerbi": "tsx scripts/export-powerbi.ts",
     "triage": "tsx scripts/triage-cli.ts"
   },
   "dependencies": {
